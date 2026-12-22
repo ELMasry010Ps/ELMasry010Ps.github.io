@@ -120,4 +120,13 @@ window.lang = {
   "jailbreakSuccess": "تم التعديل بنجاح!",
   "alreadyJailbroken": "تم التعديل مسبقاً ...",
   "reloadAfterJbText": "إعادة تحميل الصفحة بعد عملية التعديل",
+  "settingsTitle": "الإعدادات",
+  "aboutTitle": "حول",
+  "guideTitle": "الدليل",
+  "themeTitle": "تخصيص المظهر",
+  "displayTitle": "إعدادات العرض",
+  "internetRequired": "يتطلب إنترنت",
+  "selectFirmware": "اختر إصدار PS4",
+  "ps4IpPlaceholder": "عنوان IP لجهاز PS4",
+  "exploitStatus": "حالة الثغرة"
 }

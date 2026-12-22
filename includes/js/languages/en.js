@@ -120,4 +120,13 @@ window.lang = {
     "jailbreakSuccess": "Jailbreak successful!",
     "alreadyJailbroken": "Already Jailbroken ...",
     "reloadAfterJbText": "Reload after a successful jailbreak",
+    "settingsTitle": "Settings",
+    "aboutTitle": "About",
+    "guideTitle": "Guide",
+    "themeTitle": "Theme Customization",
+    "displayTitle": "Display settings",
+    "internetRequired": "Internet required",
+    "selectFirmware": "Select PS4 firmware",
+    "ps4IpPlaceholder": "PS4 IP Address",
+    "exploitStatus": "Exploit status"
 }

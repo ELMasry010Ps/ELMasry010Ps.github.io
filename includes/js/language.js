@@ -249,6 +249,26 @@ function applyLanguage(lang) {
     if (ui.consoleElement) updateText(ui.consoleElement.querySelector('center'), 'waitingUserInput');
     updateText(ui.updateCacheBtn, 'updateCache');
 
+    // Header icon titles (tooltips)
+    var titleMap = [
+        ['.settings-btn', 'settingsTitle'],
+        ['.about-btn', 'aboutTitle'],
+        ['.guide-btn', 'guideTitle'],
+        ['.theme-btn', 'themeTitle'],
+        ['.display-btn', 'displayTitle']
+    ];
+    for (var ti = 0; ti < titleMap.length; ti++) {
+        var els = document.querySelectorAll(titleMap[ti][0]);
+        var tval = strings[titleMap[ti][1]];
+        if (tval) { for (var tj = 0; tj < els.length; tj++) els[tj].title = tval; }
+    }
+
+    // Firmware select placeholder + IP input
+    var fwOpt = document.querySelector('#ps4FwSelect option[hidden]');
+    if (fwOpt) updateText(fwOpt, 'selectFirmware');
+    var ipIn = document.getElementById('ps4IpInput');
+    if (ipIn && strings.ps4IpPlaceholder) ipIn.placeholder = strings.ps4IpPlaceholder;
+
     // Fan threshold "Default" option direction
     var defaultTempDiv = document.getElementById('defaultTempDiv');
     if (defaultTempDiv) {
