@@ -66,7 +66,7 @@ CACHE:
 ../../../includes/assets/icons/cat-paw.svg
 ../../../includes/assets/icons/peeking-cat.svg
 ../../../includes/assets/icons/cat-face.svg
-../../../includes/assets/icons/favicon.ico
+../../../assets/favicon.png
 ../../../src/cssfontface/workers.js
 ../../../src/cssfontface/lapse.js
 ../../../src/cssfontface/loader.js

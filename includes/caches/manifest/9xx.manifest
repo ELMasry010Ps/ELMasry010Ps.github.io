@@ -26,7 +26,7 @@ CACHE:
 ../../../includes/js/languages/ar.js
 ../../../includes/js/languages/en.js
 ../../../includes/assets/icons/webkitty.svg
-../../../includes/assets/icons/favicon.ico
+../../../assets/favicon.png
 ../../../includes/js/deliverPayload.js
 ../../../includes/payloads/Bins/WebRTE.bin
 ../../../includes/payloads/Bins/np-fake-signin-ps4.elf
