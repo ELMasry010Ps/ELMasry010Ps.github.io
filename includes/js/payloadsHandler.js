@@ -123,6 +123,7 @@ function renderPayloads(payloads) {
             var payloadCard = document.createElement('div');
             payloadCard.id = payload.id;
             payloadCard.onclick = function () {
+                if (payload.id === "PkgInstaller") { pkgPopup(); return; }
                 if (payload.url) { window.location.href = payload.url; return; }
                 Loadpayloads(payload);
             };

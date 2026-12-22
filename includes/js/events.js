@@ -153,6 +153,49 @@ function aboutPopup() {
     toggleVisibility(ui.aboutPopupOverlay.id);
 }
 
+function guidePopup() {
+    toggleVisibility(ui.guidePopupOverlay.id);
+}
+
+function pkgPopup() {
+    var ipField = document.getElementById('pkgIp');
+    if (ipField) ipField.value = (typeof user !== 'undefined' && user.ip) ? user.ip : '127.0.0.1';
+    var status = document.getElementById('pkgStatus');
+    if (status) status.textContent = '';
+    toggleVisibility(ui.pkgPopupOverlay.id);
+}
+
+function presetPkg(btn) {
+    var input = document.getElementById('pkgUrlInput');
+    if (input && btn.dataset && btn.dataset.url) input.value = btn.dataset.url;
+}
+
+function pkgLang(key, fallback) {
+    return (window.lang && window.lang[key]) || fallback;
+}
+
+function sendPkg() {
+    var input = document.getElementById('pkgUrlInput');
+    var status = document.getElementById('pkgStatus');
+    var url = input ? (input.value || '').trim() : '';
+    if (!url) { status.textContent = pkgLang('pkgEnterUrl', 'Enter a PKG URL first.'); return; }
+    var ipField = document.getElementById('pkgIp');
+    var ip = ipField ? (ipField.value || '').trim() : '';
+    if (!ip) { status.textContent = pkgLang('pkgFailed', 'Could not reach the PS4. Check the IP address and that GoldHEN is running.'); return; }
+    if (typeof user !== 'undefined') user.ip = ip;
+    status.textContent = pkgLang('pkgSending', 'Sending to the PS4...');
+    fetch('http://' + ip + ':12800/api/install', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'direct', packages: [url] }),
+        mode: 'no-cors'
+    }).then(function () {
+        status.textContent = pkgLang('pkgSent', 'Sent! The PS4 downloads and installs the package in the background.');
+    }).catch(function () {
+        status.textContent = pkgLang('pkgFailed', 'Could not reach the PS4. Check the IP address and that GoldHEN is running.');
+    });
+}
+
 function settingsPopup() {
     toggleVisibility(ui.settingsPopupOverlay.id);
 }

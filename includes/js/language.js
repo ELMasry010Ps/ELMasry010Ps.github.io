@@ -145,6 +145,28 @@ function applyLanguage(lang) {
         updateText(ui.aboutPopup.querySelector('#creditsHeader'), 'creditsHeader');
         updateText(ui.aboutPopup.querySelector('#developerHeader'), 'developerHeader');
     }
+
+    // Setup Guide Popup
+    if (ui.guidePopup) {
+        updateText(ui.guidePopup.querySelector('#guideHeader'), 'guideHeader');
+        updateText(ui.guidePopup.querySelector('#guideCache'), 'guideCache');
+        updateText(ui.guidePopup.querySelector('#guideRestMode'), 'guideRestMode');
+        updateText(ui.guidePopup.querySelector('#guideUsb'), 'guideUsb');
+        updateText(ui.guidePopup.querySelector('#guideHttp'), 'guideHttp');
+        updateText(ui.guidePopup.querySelector('#guideTrainer'), 'guideTrainer');
+        updateText(ui.guidePopup.querySelector('#close-guide'), 'closeButton');
+    }
+
+    // Remote PKG Installer popup
+    if (ui.pkgPopup) {
+        updateText(ui.pkgPopup.querySelector('#pkgHeader'), 'pkgHeader');
+        updateText(ui.pkgPopup.querySelector('#pkgDesc'), 'pkgDesc');
+        updateText(ui.pkgPopup.querySelector('#pkgTarget'), 'pkgTarget');
+        updateText(ui.pkgPopup.querySelector('#pkgUrlLabel'), 'pkgUrlLabel');
+        updateText(ui.pkgPopup.querySelector('#pkgPresetsLabel'), 'pkgPresetsLabel');
+        updateText(ui.pkgPopup.querySelector('#pkgSendBtn'), 'pkgSend');
+        updateText(ui.pkgPopup.querySelector('#close-pkg'), 'closeButton');
+    }
     updateText(ui.bareboneJbBtn, 'bareboneJB');
 
     // Fan Threshold

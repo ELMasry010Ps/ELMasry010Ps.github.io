@@ -525,6 +525,24 @@ var payloadsList = [
     src: payloadsPath + "CopyCH.bin"
   },
   {
+    id: "HenCheats",
+    name: "HEN Cheats Collection",
+    author: "TeeKay87",
+    description: "Searchable database of 2300+ GoldHEN and etaHEN cheat files for PS4 and PS5 - download the exact version for your game.",
+    specificFW: "",
+    category: "tools",
+    requiresInternet: true,
+    url: "https://hencheats.vercel.app/"
+  },
+  {
+    id: "PkgInstaller",
+    name: "Remote PKG Installer",
+    author: "GoldHEN",
+    description: "Send a direct PKG download URL to your PS4 over LAN (port 12800) - the console downloads and installs it in the background.",
+    specificFW: "",
+    category: "tools"
+  },
+  {
     id: "ParentalControls",
     name: "Parental Controls",
     author: "GamerHack",

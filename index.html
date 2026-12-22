@@ -133,7 +133,7 @@
         }
 
         /* all menus: animated rainbow edge (outer popups + main panels) */
-        #settings-popup, #about-popup, #theme-popup, #choose-fanThreshold,
+        #settings-popup, #about-popup, #guide-popup, #pkg-popup, #theme-popup, #choose-fanThreshold,
         [id^="choosejb"], #exploit-status-panel, #DebugConsole {
             border: 2px solid transparent;
             animation: elmasry-rainbow 4s linear infinite;
@@ -234,7 +234,7 @@
         #choosejb-initial, #exploit-status-panel, #payloadsSection,
         .tabs, #default-tab-content, #tools, #homebrew, #linux, #advanced, #custom,
         .payload-card .payloadContainer > div,
-        #settings-popup, #about-popup, #theme-popup, #choose-fanThreshold {
+        #settings-popup, #about-popup, #guide-popup, #pkg-popup, #theme-popup, #choose-fanThreshold {
             background-color: transparent !important;
         }
 
@@ -303,6 +303,17 @@
                             viewBox="0 0 512 512">
                             <path
                                 d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
+                        </svg>
+                    </button>
+                    <button onclick="guidePopup()"
+                        class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        title="Guide">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
                         </svg>
                     </button>
                     <button onclick="themePopup()"
@@ -475,6 +486,17 @@
                                         viewBox="0 0 512 512">
                                         <path
                                             d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
+                                    </svg>
+                                </button>
+                                <button onclick="guidePopup()"
+                                    class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    title="Guide">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                        <line x1="12" y1="17" x2="12.01" y2="17" />
                                     </svg>
                                 </button>
                                 <button onclick="themePopup()"
@@ -730,6 +752,59 @@
         </div>
     </div>
 
+    <!-- Setup Guide popup -->
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="guide-popup-overlay">
+        <div id="guide-popup"
+            class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4" id="guideHeader">Setup Guide</h2>
+            <div class="space-y-3 text-sm text-white/80">
+                <p id="guideCache">First visit: keep this page open until the cache finishes installing.</p>
+                <p id="guideRestMode">Persistence: after a successful jailbreak, use Rest Mode instead of a full shutdown.</p>
+                <p id="guideUsb">USB payloads: copy the .bin file to a FAT32 USB drive first.</p>
+                <p id="guideHttp">Binloader note: instant loading works best over HTTP.</p>
+                <p id="guideTrainer">Trainer: run WebRTE first, then open PS4 Trainer Offline.</p>
+            </div>
+            <button onclick="guidePopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-guide">Close</button>
+        </div>
+    </div>
+
+    <!-- Remote PKG Installer popup -->
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="pkg-popup-overlay">
+        <div id="pkg-popup"
+            class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-2" id="pkgHeader">Remote PKG Installer</h2>
+            <p class="text-sm text-white/70 mb-4" id="pkgDesc"></p>
+            <label class="block text-sm text-white/80 mb-1" id="pkgTarget">Target PS4:</label>
+            <input type="text" id="pkgIp" dir="ltr"
+                class="w-full bg-gray-900 border border-gray-700 rounded p-2 mb-3 text-white"
+                placeholder="PS4 IP">
+            <label class="block text-sm text-white/80 mb-1" id="pkgUrlLabel">Direct PKG URL:</label>
+            <input type="text" id="pkgUrlInput" dir="ltr"
+                class="w-full bg-gray-900 border border-gray-700 rounded p-2 mb-3 text-white"
+                placeholder="https://example.com/game.pkg">
+            <div class="mb-3">
+                <p class="text-sm text-white/80 mb-2" id="pkgPresetsLabel">Quick presets:</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="presetPkg(this)" data-url="https://github.com/bucanero/apollo-ps4/releases/download/v2.4.0/IV0000-APOL00004_00-APOLLO0000000PS4.pkg"
+                        class="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded">Apollo Save Tool</button>
+                    <button onclick="presetPkg(this)" data-url="https://github.com/GoldHEN/GoldHEN_Cheat_Manager/releases/download/v1.1.4/IV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg"
+                        class="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded">GoldHEN Cheat Manager</button>
+                </div>
+            </div>
+            <p id="pkgStatus" class="text-sm text-yellow-400 mb-3 min-h-[20px]"></p>
+            <button onclick="sendPkg()"
+                class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="pkgSendBtn">Send to PS4</button>
+            <button onclick="pkgPopup()"
+                class="mt-2 w-full bg-gray-700 hover:bg-gray-600 p-3 rounded font-semibold transition-colors"
+                id="close-pkg">Close</button>
+        </div>
+    </div>
+
     <!-- Settings popup -->
     <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
         id="settings-popup-overlay">
@@ -741,12 +816,16 @@
                 <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
                 <div class="radio-group space-y-2">
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
-                        <p>GoldHEN v2.4b19 - </p>
+                        <input type="radio" name="goldhen" value="GHv2.4b19.2" onchange="setGoldHENVer(this.value);">
+                        <p>GoldHEN v2.4b19.2 - </p>
                         <pre id="latestVer"> Latest</pre>
                     </label>
                     <details>
                         <summary>Other versions</summary>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b19</p>
+                        </label>
                         <label class="flex items-center text-white/80">
                             <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.14</p>
@@ -765,11 +844,6 @@
                             <input type="radio" name="goldhen" value="GHv2.4b18.10"
                                 onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.10</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.9"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.9</p>
                         </label>
                     </details>
                 </div>

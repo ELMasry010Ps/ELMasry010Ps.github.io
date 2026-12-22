@@ -61,6 +61,7 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.13.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b18.12.bin
 ../../../includes/payloads/HEN/goldhen_v2.4b19.bin
+../../../includes/payloads/HEN/goldhen_v2.4b19.2.bin
 ../../../includes/payloads/HEN/PS4HEN.bin
 ../../../includes/payloads/HEN/nexHEN-ps4.bin
 ../../../includes/payloads/Linux/linux-1024mb.elf
