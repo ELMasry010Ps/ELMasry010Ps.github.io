@@ -129,6 +129,8 @@ function renderPayloads(payloads) {
             };
             payloadCard.className = 'payload payload-card relative group cursor-pointer duration-300 transform hover:scale-102';
             payloadCard.dataset.payloadId = payload.id;
+            payloadCard.dataset.hint = payload.id === "PkgInstaller" ? "hintPkg"
+                : (payload.url ? "hintOpenUrl" : "hintSend");
 
             var specificFwHtml = payload.specificFW ? '<p style="color: orange;">' + payload.specificFW + '</p>' : '';
             var internetRequiredHtml = payload.requiresInternet

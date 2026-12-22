@@ -196,6 +196,41 @@ function sendPkg() {
     });
 }
 
+// Hover hint tooltip: shows how an option works (tab buttons + payload cards)
+var hoverTip = document.getElementById('hover-tip');
+
+function hintKeyFor(el) {
+    while (el && el !== document.body) {
+        if (el.getAttribute && el.getAttribute('data-hint')) return el.getAttribute('data-hint');
+        el = el.parentNode;
+    }
+    return null;
+}
+
+function showHoverTip(e) {
+    if (!hoverTip || !e) return;
+    var key = hintKeyFor(e.target);
+    var text = key ? ((window.lang && window.lang[key]) || '') : '';
+    if (!text) { hoverTip.style.display = 'none'; return; }
+    hoverTip.textContent = text;
+    hoverTip.style.display = 'block';
+    var x = (e.clientX || 0) + 14;
+    var y = (e.clientY || 0) + 18;
+    var r = hoverTip.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 8) x = (e.clientX || 0) - r.width - 14;
+    if (y + r.height > window.innerHeight - 8) y = (e.clientY || 0) - r.height - 12;
+    if (x < 8) x = 8;
+    if (y < 8) y = 8;
+    hoverTip.style.left = x + 'px';
+    hoverTip.style.top = y + 'px';
+}
+
+document.addEventListener('mouseover', showHoverTip);
+document.addEventListener('mouseout', function (e) {
+    if (!hoverTip) return;
+    if (!hintKeyFor(e.relatedTarget)) hoverTip.style.display = 'none';
+});
+
 function settingsPopup() {
     toggleVisibility(ui.settingsPopupOverlay.id);
 }
