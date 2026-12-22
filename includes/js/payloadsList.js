@@ -389,6 +389,16 @@ var payloadsList = [
     requiresInternet: true
   },
   {
+    id: "PS4Trainer",
+    name: "PS4 Trainer Website",
+    author: "ps4trainer.com",
+    description: "Pick your game and activate cheats online. Run WebRTE from the Tools tab first, then enter your PS4 IP on the trainer site.",
+    specificFW: "",
+    category: "mods",
+    requiresInternet: true,
+    url: "http://ps4trainer.com/Trainer/index.html"
+  },
+  {
     id: "OystersMenu505",
     name: "OystersMenu v1.29 (5.05)",
     author: "GamerHack",

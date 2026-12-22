@@ -123,6 +123,7 @@ function renderPayloads(payloads) {
             var payloadCard = document.createElement('div');
             payloadCard.id = payload.id;
             payloadCard.onclick = function () {
+                if (payload.url) { window.location.href = payload.url; return; }
                 Loadpayloads(payload);
             };
             payloadCard.className = 'payload payload-card relative group cursor-pointer duration-300 transform hover:scale-102';
