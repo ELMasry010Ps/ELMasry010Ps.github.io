@@ -238,6 +238,19 @@
             background-color: transparent !important;
         }
 
+        /* tab buttons (Tools/Homebrew/Mods/Linux): dark chip so labels stay readable over the photo */
+        #default-tab button {
+            background-color: rgba(17, 12, 4, 0.78);
+            color: rgba(255, 255, 255, 0.92);
+        }
+        #default-tab button:hover {
+            background-color: rgba(41, 26, 6, 0.88);
+        }
+        #default-tab button[aria-selected="true"] {
+            background-color: rgba(41, 26, 6, 0.95);
+            color: #e1cc88;
+        }
+
         /* elmasry-ticker: developer name + phone scrolling with rainbow text */
         #elmasry-ticker {
             position: fixed;
