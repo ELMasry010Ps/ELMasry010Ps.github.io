@@ -74,7 +74,7 @@
                background tabs, leaving the bg stuck at center; instant shift is fine */
         }
         .mainContainer { background-color: transparent !important; }
-        #initial-screen, #exploit-main-screen, .cache-screen { background-color: rgba(25,12,1,.36) !important; }
+        #initial-screen, #exploit-main-screen, .cache-screen { background-color: transparent !important; }
         /* mouse parallax: content follows cursor, bg slides opposite */
         #initial-screen, #exploit-main-screen {
             transition: transform .35s ease-out, opacity .7s ease-out;
@@ -230,13 +230,21 @@
             animation: elmasry-rainbow 4s linear infinite;
         }
 
+        /* menus: fully transparent - background image shows through */
+        #choosejb-initial, #exploit-status-panel, #payloadsSection,
+        .tabs, #default-tab-content, #tools, #homebrew, #linux, #advanced, #custom,
+        .payload-card .payloadContainer > div,
+        #settings-popup, #about-popup, #theme-popup, #choose-fanThreshold {
+            background-color: transparent !important;
+        }
+
         /* elmasry-ticker: developer name + phone scrolling with rainbow text */
         #elmasry-ticker {
             position: fixed;
-            bottom: 4px;
+            bottom: 6px;
             left: 0;
             width: 100%;
-            height: 28px;
+            height: 48px;
             overflow: hidden;
             z-index: 10;
             pointer-events: none;
@@ -246,8 +254,8 @@
             left: 0;
             top: 0;
             white-space: nowrap;
-            font-size: 1.05rem;
-            font-weight: 700;
+            font-size: 1.75rem;
+            font-weight: 800;
             background-image: linear-gradient(90deg, #ff2d55, #ff9500, #ffd60a, #30d158, #64d2ff, #bf5af2, #ff2d55);
             background-size: 200% 100%;
             -webkit-background-clip: text;
