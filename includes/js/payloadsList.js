@@ -2,6 +2,7 @@ var payloadsPath = "./includes/payloads/Bins/";
 var legacyPayloadsPath = "./includes/payloads/Legacy/";
 var homebrewPath = "./includes/payloads/Homebrew/";
 var linuxPath = "./includes/payloads/Linux/";
+var modsPath = "./includes/payloads/Mods/";
 
 var payloadsList = [
   {
@@ -386,5 +387,266 @@ var payloadsList = [
     src: homebrewPath + "PS4-Xplorer-210.bin",
     needsPayloadLoader: true,
     requiresInternet: true
+  },
+  {
+    id: "OystersMenu505",
+    name: "OystersMenu v1.29 (5.05)",
+    author: "GamerHack",
+    description: "GTA V mod menu - OystersMenu build for firmware 5.05.",
+    specificFW: "5.05",
+    category: "mods",
+    src: modsPath + "OystersMenu-505-v1.29.bin"
+  },
+  {
+    id: "OystersMenu672900",
+    name: "OystersMenu v1.29 (6.72 / 9.00)",
+    author: "GamerHack",
+    description: "GTA V mod menu - OystersMenu build for firmware 6.72 and 9.00.",
+    specificFW: "6.72, 9.00",
+    category: "mods",
+    src: modsPath + "OystersMenu-672-900-v1.29.bin"
+  },
+  {
+    id: "WildeModz505",
+    name: "WildeModz v1.33 (5.05)",
+    author: "GamerHack",
+    description: "GTA V mod menu - WildeModz build for firmware 5.05.",
+    specificFW: "5.05",
+    category: "mods",
+    src: modsPath + "WildeModz-505-v1.33.bin"
+  },
+  {
+    id: "WildeModz672",
+    name: "WildeModz v1.46 (6.72)",
+    author: "GamerHack",
+    description: "GTA V mod menu - WildeModz build for firmware 6.72.",
+    specificFW: "6.72",
+    category: "mods",
+    src: modsPath + "WildeModz-672-v1.46.bin"
+  },
+  {
+    id: "WildeModz900",
+    name: "WildeModz v1.47 (9.00)",
+    author: "GamerHack",
+    description: "GTA V mod menu - latest WildeModz build for firmware 9.00.",
+    specificFW: "9.00",
+    category: "mods",
+    src: modsPath + "WildeModz-900-v1.47.bin"
+  },
+  {
+    id: "BeefQueefMod147e",
+    name: "BeefQueefMod Unified 147e (9.00)",
+    author: "GamerHack",
+    description: "GTA V mod menu - BeefQueefMod Unified build for firmware 9.00.",
+    specificFW: "9.00",
+    category: "mods",
+    src: modsPath + "BeefQueefMod-Unified-147e.bin"
+  },
+  {
+    id: "GtaArabicGuy133",
+    name: "GTA ArabicGuy 133 (5.05 / 9.00)",
+    author: "GamerHack",
+    description: "GTA V ArabicGuy trainer - build 133 for firmware 5.05 and 9.00.",
+    specificFW: "5.05, 9.00",
+    category: "mods",
+    src: modsPath + "GTA-ArabicGuy-133.bin"
+  },
+  {
+    id: "GtaArabicGuy672",
+    name: "GTA ArabicGuy 132 (6.72)",
+    author: "GamerHack",
+    description: "GTA V ArabicGuy trainer - build 132 for firmware 6.72.",
+    specificFW: "6.72",
+    category: "mods",
+    src: modsPath + "GTA-ArabicGuy-672-v132.bin"
+  },
+  {
+    id: "GtaLamance",
+    name: "GTA Lamance v0.9 (5.05 / 6.72 / 9.00)",
+    author: "GamerHack",
+    description: "GTA V Lamance mod menu - works on firmware 5.05, 6.72 and 9.00.",
+    specificFW: "5.05, 6.72, 9.00",
+    category: "mods",
+    src: modsPath + "GTA-Lamance-v0.9-1.38.bin"
+  },
+  {
+    id: "OrbisToolbox505",
+    name: "Orbis Toolbox (5.05)",
+    author: "Scene",
+    description: "Orbis Toolbox - debug and overlay toolkit for firmware 5.05.",
+    specificFW: "5.05",
+    category: "tools",
+    src: payloadsPath + "Orbis-Toolbox-505.bin"
+  },
+  {
+    id: "OrbisToolbox672",
+    name: "Orbis Toolbox (6.72)",
+    author: "Scene",
+    description: "Orbis Toolbox - debug and overlay toolkit for firmware 6.72.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "Orbis-Toolbox-672.bin"
+  },
+  {
+    id: "OrbisToolbox900",
+    name: "Orbis Toolbox (9.00)",
+    author: "Scene",
+    description: "Orbis Toolbox - debug and overlay toolkit for firmware 9.00.",
+    specificFW: "9.00",
+    category: "tools",
+    src: payloadsPath + "Orbis-Toolbox-900.bin"
+  },
+  {
+    id: "ParentalControls",
+    name: "Parental Controls",
+    author: "GamerHack",
+    description: "Shows the parental-controls passcode notification (0000 means no passcode is set).",
+    specificFW: "5.05",
+    category: "tools",
+    src: payloadsPath + "parental-controls.bin"
+  },
+  {
+    id: "ToDex505",
+    name: "ToDex (5.05)",
+    author: "GamerHack",
+    description: "Enables TestKit debugging functions on firmware 5.05.",
+    specificFW: "5.05",
+    category: "tools",
+    src: payloadsPath + "todex-505.bin"
+  },
+  {
+    id: "ToDex672",
+    name: "ToDex (6.72)",
+    author: "GamerHack",
+    description: "Enables TestKit debugging functions on firmware 6.72.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "todex-672.bin"
+  },
+  {
+    id: "ToDex900",
+    name: "ToDex (9.00)",
+    author: "GamerHack",
+    description: "Enables TestKit debugging functions on firmware 9.00.",
+    specificFW: "9.00",
+    category: "tools",
+    src: payloadsPath + "todex-900.bin"
+  },
+  {
+    id: "AvatarBackup",
+    name: "Avatar Backup (6.72)",
+    author: "GamerHack",
+    description: "Back up PS4 avatar data before restoring or changing it.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_AvatarBackup.bin"
+  },
+  {
+    id: "AvatarRestore",
+    name: "Avatar Restore (6.72)",
+    author: "GamerHack",
+    description: "Restore previously backed-up PS4 avatar data.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_AvatarRestore.bin"
+  },
+  {
+    id: "DBbackup",
+    name: "Database Backup (6.72)",
+    author: "GamerHack",
+    description: "Back up the PS4 system database.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_DBbackup.bin"
+  },
+  {
+    id: "DBrestore",
+    name: "Database Restore (6.72)",
+    author: "GamerHack",
+    description: "Restore the PS4 system database from a backup.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_DBrestore.bin"
+  },
+  {
+    id: "HddBackup",
+    name: "HDD Backup (6.72)",
+    author: "GamerHack",
+    description: "Back up PS4 HDD information.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_HDD_Backup.bin"
+  },
+  {
+    id: "HddRestore",
+    name: "HDD Restore (6.72)",
+    author: "GamerHack",
+    description: "Restore PS4 HDD information from a backup.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_HDD_Restore.bin"
+  },
+  {
+    id: "SaveDataBackup",
+    name: "Save Data Backup (6.72)",
+    author: "GamerHack",
+    description: "Back up PS4 savedata.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_SaveDataBackup.bin"
+  },
+  {
+    id: "SaveDataRestore",
+    name: "Save Data Restore (6.72)",
+    author: "GamerHack",
+    description: "Restore PS4 savedata from a backup.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_SaveDataRestore.bin"
+  },
+  {
+    id: "TrophyBackup",
+    name: "Trophy Backup (6.72)",
+    author: "GamerHack",
+    description: "Back up PS4 trophies.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_TrophyBackup.bin"
+  },
+  {
+    id: "TrophyRestore",
+    name: "Trophy Restore (6.72)",
+    author: "GamerHack",
+    description: "Restore PS4 trophies from a backup.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_TrophyRestore.bin"
+  },
+  {
+    id: "OfflineCacheBackup",
+    name: "Offline Cache Backup (6.72)",
+    author: "GamerHack",
+    description: "Back up the offline AppCache data of the host page.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_OfflineCacheBackup.bin"
+  },
+  {
+    id: "OfflineCacheRestore",
+    name: "Offline Cache Restore (6.72)",
+    author: "GamerHack",
+    description: "Restore the offline AppCache data of the host page.",
+    specificFW: "6.72",
+    category: "tools",
+    src: payloadsPath + "pl_OfflineCacheRestore.bin"
+  },
+  {
+    id: "Mira672",
+    name: "Mira HEN (6.72)",
+    author: "Mira Team",
+    description: "Mira HEN alternative jailbreak payload for firmware 6.72.",
+    specificFW: "6.72",
+    category: "tools",
+    src: "./includes/payloads/HEN/Mira-672.bin"
   }
 ];

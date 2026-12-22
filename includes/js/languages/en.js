@@ -10,6 +10,7 @@ window.lang = {
     "aboutMenu": "About",
     "payloadsToolsHeader": "Tools",
     "payloadsHomebrewHeader": "Homebrew",
+    "payloadsModsHeader": "Mods",
     "payloadsLinuxHeader": "Linux",
     "payloadsCustomHeader": "Custom",
     "customPayloadUpload": "Upload a custom payload file",

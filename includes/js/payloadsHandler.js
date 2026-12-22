@@ -101,6 +101,7 @@ function renderPayloads(payloads) {
 
     if (firstCategory === 'tools') targetContainer = ui.toolsSection;
     else if (firstCategory === 'homebrew') targetContainer = ui.homebrewSection;
+    else if (firstCategory === 'mods') targetContainer = ui.modsSection;
     else if (firstCategory === 'linux') targetContainer = ui.linuxSection;
     else if (firstCategory === 'advanced') targetContainer = ui.advancedPayloadsSection;
 
@@ -163,6 +164,9 @@ function renderPayloads(payloads) {
                 case "homebrew":
                     if (ui.homebrewSection) ui.homebrewSection.appendChild(payloadCard);
                     break;
+                case "mods":
+                    if (ui.modsSection) ui.modsSection.appendChild(payloadCard);
+                    break;
                 case "linux":
                     if (ui.linuxSection) ui.linuxSection.appendChild(payloadCard);
                     break;
@@ -198,6 +202,7 @@ function getPayloadCategoryClass(category) {
     switch (category) {
         case 'tools': return 'category-tools';
         case 'homebrew': return 'category-homebrew';
+    case 'mods': return 'category-mods';
         case 'linux': return 'category-linux';
         case 'advanced': return 'category-advanced';
         default: return '';

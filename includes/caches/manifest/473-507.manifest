@@ -76,6 +76,14 @@ CACHE:
 ../../../src/bpf-double-free/webkitExploit_haveABadTime.js
 ../../../src/bpf-double-free/webkitExploit_stackUnitializedRead.js
 
+# mods-cherry-pick
+../../../includes/payloads/Mods/OystersMenu-505-v1.29.bin
+../../../includes/payloads/Mods/WildeModz-505-v1.33.bin
+../../../includes/payloads/Mods/GTA-ArabicGuy-133.bin
+../../../includes/payloads/Mods/GTA-Lamance-v0.9-1.38.bin
+../../../includes/payloads/Bins/Orbis-Toolbox-505.bin
+../../../includes/payloads/Bins/todex-505.bin
+../../../includes/payloads/Bins/parental-controls.bin
 NETWORK:
 *
 # v5-gold

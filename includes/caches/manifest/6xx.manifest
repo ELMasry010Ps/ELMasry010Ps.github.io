@@ -76,6 +76,26 @@ CACHE:
 ../../../src/cssfontface-afterglow-6xx/main.js
 ../../../src/cssfontface-afterglow-6xx/misc.js
 
+# mods-cherry-pick
+../../../includes/payloads/Mods/OystersMenu-672-900-v1.29.bin
+../../../includes/payloads/Mods/WildeModz-672-v1.46.bin
+../../../includes/payloads/Mods/GTA-ArabicGuy-672-v132.bin
+../../../includes/payloads/Mods/GTA-Lamance-v0.9-1.38.bin
+../../../includes/payloads/Bins/Orbis-Toolbox-672.bin
+../../../includes/payloads/Bins/todex-672.bin
+../../../includes/payloads/HEN/Mira-672.bin
+../../../includes/payloads/Bins/pl_AvatarBackup.bin
+../../../includes/payloads/Bins/pl_AvatarRestore.bin
+../../../includes/payloads/Bins/pl_DBbackup.bin
+../../../includes/payloads/Bins/pl_DBrestore.bin
+../../../includes/payloads/Bins/pl_HDD_Backup.bin
+../../../includes/payloads/Bins/pl_HDD_Restore.bin
+../../../includes/payloads/Bins/pl_SaveDataBackup.bin
+../../../includes/payloads/Bins/pl_SaveDataRestore.bin
+../../../includes/payloads/Bins/pl_TrophyBackup.bin
+../../../includes/payloads/Bins/pl_TrophyRestore.bin
+../../../includes/payloads/Bins/pl_OfflineCacheBackup.bin
+../../../includes/payloads/Bins/pl_OfflineCacheRestore.bin
 NETWORK:
 *
 # v5-gold

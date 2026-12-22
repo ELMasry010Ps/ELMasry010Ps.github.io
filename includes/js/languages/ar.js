@@ -10,6 +10,7 @@ window.lang = {
   "aboutMenu": "حول",
   "payloadsToolsHeader": "الأدوات",
   "payloadsHomebrewHeader": "تطبيقات",
+  "payloadsModsHeader": "قوائم التعديل",
   "payloadsLinuxHeader": "لينكس",
   "aboutVersion": "الإصدار: V5 Gold",
   "aboutDescription": "واجهة ويب غنية بالمميزات لتعديل البلايستايشن 4",

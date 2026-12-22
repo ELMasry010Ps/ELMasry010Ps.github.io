@@ -57,6 +57,36 @@ CACHE:
 ../../../includes/payloads/Linux/linux-1024mb.elf
 ../../../includes/payloads/Linux/linux-512mb.elf
 
+# mods-cherry-pick
+../../../includes/payloads/Mods/OystersMenu-505-v1.29.bin
+../../../includes/payloads/Mods/OystersMenu-672-900-v1.29.bin
+../../../includes/payloads/Mods/WildeModz-505-v1.33.bin
+../../../includes/payloads/Mods/WildeModz-672-v1.46.bin
+../../../includes/payloads/Mods/WildeModz-900-v1.47.bin
+../../../includes/payloads/Mods/BeefQueefMod-Unified-147e.bin
+../../../includes/payloads/Mods/GTA-ArabicGuy-133.bin
+../../../includes/payloads/Mods/GTA-ArabicGuy-672-v132.bin
+../../../includes/payloads/Mods/GTA-Lamance-v0.9-1.38.bin
+../../../includes/payloads/Bins/Orbis-Toolbox-505.bin
+../../../includes/payloads/Bins/Orbis-Toolbox-672.bin
+../../../includes/payloads/Bins/Orbis-Toolbox-900.bin
+../../../includes/payloads/Bins/parental-controls.bin
+../../../includes/payloads/Bins/todex-505.bin
+../../../includes/payloads/Bins/todex-672.bin
+../../../includes/payloads/Bins/todex-900.bin
+../../../includes/payloads/Bins/pl_AvatarBackup.bin
+../../../includes/payloads/Bins/pl_AvatarRestore.bin
+../../../includes/payloads/Bins/pl_DBbackup.bin
+../../../includes/payloads/Bins/pl_DBrestore.bin
+../../../includes/payloads/Bins/pl_HDD_Backup.bin
+../../../includes/payloads/Bins/pl_HDD_Restore.bin
+../../../includes/payloads/Bins/pl_SaveDataBackup.bin
+../../../includes/payloads/Bins/pl_SaveDataRestore.bin
+../../../includes/payloads/Bins/pl_TrophyBackup.bin
+../../../includes/payloads/Bins/pl_TrophyRestore.bin
+../../../includes/payloads/Bins/pl_OfflineCacheBackup.bin
+../../../includes/payloads/Bins/pl_OfflineCacheRestore.bin
+../../../includes/payloads/HEN/Mira-672.bin
 NETWORK:
 *
 # v5-gold

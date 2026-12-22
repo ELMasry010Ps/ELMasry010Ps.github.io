@@ -37,6 +37,7 @@ ui.psLogoContainer.addEventListener('click', function () {
 var TAB_SECTIONS = {
     'tools': ui.toolsSection,
     'homebrew': ui.homebrewSection,
+    'mods': ui.modsSection,
     'linux': ui.linuxSection,
     'advanced': ui.advancedPayloadsSection,
     'custom': ui.customPayloadsSection,
@@ -44,6 +45,7 @@ var TAB_SECTIONS = {
 var TAB_BUTTONS = {
     'tools': ui.toolsTab,
     'homebrew': ui.homebrewTab,
+    'mods': ui.modsTab,
     'linux': ui.linuxTab,
     'advanced': ui.advancedPayloadsTab,
     'custom': ui.customPayloadsTab,
@@ -91,6 +93,11 @@ ui.toolsTab.addEventListener('click', function () {
 ui.homebrewTab.addEventListener('click', function () {
     if (!ui.homebrewSection.classList.contains('hidden')) return;
     switchTab('homebrew');
+});
+
+ui.modsTab.addEventListener('click', function () {
+    if (!ui.modsSection.classList.contains('hidden')) return;
+    switchTab('mods');
 });
 
 ui.linuxTab.addEventListener('click', function () {

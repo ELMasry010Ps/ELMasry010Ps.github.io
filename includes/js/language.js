@@ -209,6 +209,7 @@ function applyLanguage(lang) {
     updateText(ui.payloadsSectionTitle, 'payloadsHeader');
     updateText(ui.toolsTab, 'payloadsToolsHeader');
     updateText(ui.homebrewTab, 'payloadsHomebrewHeader');
+    updateText(ui.modsTab, 'payloadsModsHeader');
     updateText(ui.linuxTab, 'payloadsLinuxHeader');
     updateText(ui.advancedPayloadsTab, 'advanced');
     updateText(ui.customPayloadsTab, 'payloadsCustomHeader');

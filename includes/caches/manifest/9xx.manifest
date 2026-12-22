@@ -125,6 +125,14 @@ CACHE:
 ../../../src/kpatches/903.bin
 ../../../src/kpatches/950.bin
 
+# mods-cherry-pick
+../../../includes/payloads/Mods/OystersMenu-672-900-v1.29.bin
+../../../includes/payloads/Mods/WildeModz-900-v1.47.bin
+../../../includes/payloads/Mods/GTA-ArabicGuy-133.bin
+../../../includes/payloads/Mods/BeefQueefMod-Unified-147e.bin
+../../../includes/payloads/Mods/GTA-Lamance-v0.9-1.38.bin
+../../../includes/payloads/Bins/Orbis-Toolbox-900.bin
+../../../includes/payloads/Bins/todex-900.bin
 NETWORK:
 *
 # v5-gold
