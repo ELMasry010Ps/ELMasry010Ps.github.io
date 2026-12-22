@@ -96,6 +96,7 @@ CACHE:
 ../../../includes/payloads/Bins/pl_TrophyRestore.bin
 ../../../includes/payloads/Bins/pl_OfflineCacheBackup.bin
 ../../../includes/payloads/Bins/pl_OfflineCacheRestore.bin
+../../../includes/payloads/Bins/CopyCH.bin
 NETWORK:
 *
 # v5-gold

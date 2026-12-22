@@ -399,6 +399,15 @@ var payloadsList = [
     url: "http://ps4trainer.com/Trainer/index.html"
   },
   {
+    id: "TrainerOffline",
+    name: "PS4 Trainer Offline",
+    author: "Karo",
+    description: "Offline cheat trainer with 1300+ games. Run WebRTE from the Tools tab first, then pick your game.",
+    specificFW: "",
+    category: "mods",
+    url: "trainer/index.html"
+  },
+  {
     id: "OystersMenu505",
     name: "OystersMenu v1.29 (5.05)",
     author: "GamerHack",
@@ -505,6 +514,15 @@ var payloadsList = [
     specificFW: "9.00",
     category: "tools",
     src: payloadsPath + "Orbis-Toolbox-900.bin"
+  },
+  {
+    id: "CheatCopy",
+    name: "Cheat Copy (USB to PS4)",
+    author: "Karo",
+    description: "Copies cheat .json and .shn files from USB to the PS4 storage. Enable the GoldHEN Binloader in GoldHEN settings first.",
+    specificFW: "5.05 - latest",
+    category: "tools",
+    src: payloadsPath + "CopyCH.bin"
   },
   {
     id: "ParentalControls",

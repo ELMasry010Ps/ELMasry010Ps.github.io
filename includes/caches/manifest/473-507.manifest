@@ -84,6 +84,7 @@ CACHE:
 ../../../includes/payloads/Bins/Orbis-Toolbox-505.bin
 ../../../includes/payloads/Bins/todex-505.bin
 ../../../includes/payloads/Bins/parental-controls.bin
+../../../includes/payloads/Bins/CopyCH.bin
 NETWORK:
 *
 # v5-gold

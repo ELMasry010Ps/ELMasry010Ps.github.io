@@ -87,6 +87,7 @@ CACHE:
 ../../../includes/payloads/Bins/pl_OfflineCacheBackup.bin
 ../../../includes/payloads/Bins/pl_OfflineCacheRestore.bin
 ../../../includes/payloads/HEN/Mira-672.bin
+../../../includes/payloads/Bins/CopyCH.bin
 NETWORK:
 *
 # v5-gold

@@ -1,0 +1,1 @@
+{"name":"Golden Axe","id":"SLPM62385","version":"01.00","process":"eboot.bin","mods":[{"name":"Infinite Credit","type":"checkbox","memory":[{"offset":"807FEE8388","on":"00000063","off":"00000063"}]},{"name":"Invincible","type":"checkbox","memory":[{"offset":"808067BC70","on":"00000001","off":"00000001"}]}],"credits":["Ali","mk"]}

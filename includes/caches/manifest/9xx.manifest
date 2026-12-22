@@ -133,6 +133,7 @@ CACHE:
 ../../../includes/payloads/Mods/GTA-Lamance-v0.9-1.38.bin
 ../../../includes/payloads/Bins/Orbis-Toolbox-900.bin
 ../../../includes/payloads/Bins/todex-900.bin
+../../../includes/payloads/Bins/CopyCH.bin
 NETWORK:
 *
 # v5-gold

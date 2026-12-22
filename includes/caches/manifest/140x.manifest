@@ -81,6 +81,7 @@ CACHE:
 ../../../src/slopkit-afterglow/jb.js
 ../../../src/kpatches/1400.bin
 
+../../../includes/payloads/Bins/CopyCH.bin
 NETWORK:
 *
 # v5-gold

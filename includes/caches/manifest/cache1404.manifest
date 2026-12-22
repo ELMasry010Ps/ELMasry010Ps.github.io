@@ -75,6 +75,7 @@ CACHE:
 ../../../src/slopkit-blackpool/js/ps4_offsets.js
 ../../../src/slopkit-blackpool/js/rpc_worker.js
 
+../../../includes/payloads/Bins/CopyCH.bin
 NETWORK:
 *
 # v5-gold

@@ -85,6 +85,7 @@ CACHE:
 ../../../src/kpatches/1350.bin
 ../../../src/kpatches/1352.bin
 
+../../../includes/payloads/Bins/CopyCH.bin
 NETWORK:
 *
 # v5-gold
