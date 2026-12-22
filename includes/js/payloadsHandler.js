@@ -131,7 +131,16 @@ function renderPayloads(payloads) {
             payloadCard.dataset.payloadId = payload.id;
             payloadCard.dataset.hint = payload.id === "PkgInstaller" ? "hintPkg"
                 : (payload.url ? "hintOpenUrl" : "hintSend");
-            payloadCard.dataset.hintDesc = payload.description || '';
+
+            // Arabic overrides (payloadsAr in payloadsList.js)
+            var isAr = (typeof user !== 'undefined' && user.currentLanguage === 'ar');
+            var arEntry = (isAr && typeof payloadsAr !== 'undefined' && payloadsAr[payload.id]) ? payloadsAr[payload.id] : null;
+            var pName = (arEntry && arEntry.name) || payload.name;
+            var pDesc = (arEntry && arEntry.description) || payload.description;
+            var catAr = { tools: "أدوات", homebrew: "تطبيقات", mods: "تعديلات", linux: "لينكس", advanced: "متقدم", custom: "مخصص" };
+            var catLabel = isAr ? (catAr[payload.category] || payload.category) : payload.category;
+
+            payloadCard.dataset.hintDesc = pDesc || '';
 
             var specificFwHtml = payload.specificFW ? '<p style="color: orange;">' + payload.specificFW + '</p>' : '';
             var netLabel = (window.lang && window.lang.internetRequired) || 'Internet required';
@@ -147,15 +156,15 @@ function renderPayloads(payloads) {
                 '<div class="flex items-start justify-between mb-4">' +
                 '<div class="flex items-center space-x-3">' +
                 '<div>' +
-                '<h3 class="text-start font-semibold text-white text-lg">' + payload.name + '</h3>' +
+                '<h3 class="text-start font-semibold text-white text-lg">' + pName + '</h3>' +
                 '<p class="text-start text-cyan-300" style="font-size: 0.75rem">' + payload.author + '</p>' +
                 '</div>' +
                 '</div>' +
                 '<span class="px-2 py-1 rounded-full text-xs border ' + getPayloadCategoryClass(payload.category) + '">' +
-                payload.category +
+                catLabel +
                 '</span>' +
                 '</div>' +
-                '<p class="text-start text-white/70 text-sm leading-relaxed">' + payload.description + '</p>' +
+                '<p class="text-start text-white/70 text-sm leading-relaxed">' + pDesc + '</p>' +
                 '<div class="flex items-center justify-between text-xs text-white/60">' +
                 specificFwHtml +
                 internetRequiredHtml +
