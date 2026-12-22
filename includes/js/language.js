@@ -124,7 +124,7 @@ function applyLanguage(lang) {
         updateText(ui.clickToStartText, 'clickToStart');
     }
 
-    updateText(document.querySelector('#choosejb-initial h3'), 'chooseHEN');
+    // "Choose your HEN flavor" stays English-only on purpose (owner request).
 
     // About Popup
     if (ui.aboutPopup) {
