@@ -112,14 +112,24 @@
             transform: translateX(-50%);
             z-index: 10;
             pointer-events: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #e1cc88;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #ff9500;
             background: rgba(25, 12, 1, 0.55);
             border: 1px solid rgba(225, 204, 136, 0.35);
             border-radius: 999px;
             padding: 5px 16px;
             white-space: nowrap;
+            animation: elmasry-clock-color 4s linear infinite;
+        }
+        @keyframes elmasry-clock-color {
+            0%   { color: #ff2d55; }
+            16%  { color: #ff9500; }
+            33%  { color: #ffd60a; }
+            50%  { color: #30d158; }
+            66%  { color: #64d2ff; }
+            83%  { color: #bf5af2; }
+            100% { color: #ff2d55; }
         }
         /* elmasry-neon: bright per-button colors + animated rainbow edges */
         @keyframes elmasry-rainbow {
@@ -244,33 +254,26 @@
         }
         .theme-btn:hover { background-color: #d28bff; color: #fff; }
 
-        /* payload tabs: one bright glowing color each */
+        /* payload tabs: one bright glowing color each (matches the solid chip colors below) */
         #tools-tab {
-            background-color: rgba(255, 149, 0, 0.22);
-            color: #ffb340;
-            box-shadow: 0 0 12px rgba(255, 149, 0, 0.5), inset 0 0 10px rgba(255, 149, 0, 0.25);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.5), inset 0 0 10px rgba(245, 158, 11, 0.25);
         }
         #homebrew-tab {
-            background-color: rgba(191, 90, 242, 0.22);
-            color: #d28bff;
-            box-shadow: 0 0 12px rgba(191, 90, 242, 0.5), inset 0 0 10px rgba(191, 90, 242, 0.25);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5), inset 0 0 10px rgba(16, 185, 129, 0.25);
+        }
+        #mods-tab {
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.5), inset 0 0 10px rgba(236, 72, 153, 0.25);
         }
         #linux-tab {
-            background-color: rgba(100, 210, 255, 0.20);
-            color: #64d2ff;
-            box-shadow: 0 0 12px rgba(100, 210, 255, 0.5), inset 0 0 10px rgba(100, 210, 255, 0.25);
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.5), inset 0 0 10px rgba(6, 182, 212, 0.25);
         }
         #advanced-tab {
-            background-color: rgba(255, 45, 85, 0.20);
-            color: #ff6b81;
-            box-shadow: 0 0 12px rgba(255, 45, 85, 0.5), inset 0 0 10px rgba(255, 45, 85, 0.25);
+            box-shadow: 0 0 12px rgba(139, 92, 246, 0.5), inset 0 0 10px rgba(139, 92, 246, 0.25);
         }
         #custom-tab {
-            background-color: rgba(255, 214, 10, 0.18);
-            color: #ffd60a;
-            box-shadow: 0 0 12px rgba(255, 214, 10, 0.5), inset 0 0 10px rgba(255, 214, 10, 0.25);
+            box-shadow: 0 0 12px rgba(244, 63, 94, 0.5), inset 0 0 10px rgba(244, 63, 94, 0.25);
         }
-        #tools-tab:hover, #homebrew-tab:hover, #linux-tab:hover,
+        #tools-tab:hover, #homebrew-tab:hover, #mods-tab:hover, #linux-tab:hover,
         #advanced-tab:hover, #custom-tab:hover { filter: brightness(1.35); }
 
         /* payload cards: animated rainbow edge */
@@ -287,17 +290,83 @@
             background-color: transparent !important;
         }
 
-        /* tab buttons (Tools/Homebrew/Mods/Linux): dark chip so labels stay readable over the photo */
+        /* tab buttons: one vivid color each, full brightness when active */
         #default-tab button {
-            background-color: rgba(17, 12, 4, 0.78);
-            color: rgba(255, 255, 255, 0.92);
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+            opacity: 0.65;
+            transition: opacity 0.2s;
         }
-        #default-tab button:hover {
-            background-color: rgba(41, 26, 6, 0.88);
-        }
+        #default-tab button:hover { opacity: 0.9; }
         #default-tab button[aria-selected="true"] {
-            background-color: rgba(41, 26, 6, 0.95);
-            color: #e1cc88;
+            opacity: 1;
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+        }
+        #tools-tab    { background-color: #f59e0b; }
+        #homebrew-tab { background-color: #10b981; }
+        #mods-tab     { background-color: #ec4899; }
+        #linux-tab    { background-color: #06b6d4; }
+        #advanced-tab { background-color: #8b5cf6; }
+        #custom-tab   { background-color: #f43f5e; }
+
+        /* header: guide gets its own vivid color (was sharing About blue) */
+        .guide-btn {
+            background-color: #06b6d4;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+        }
+        .guide-btn:hover { background-color: #22d3ee; color: #06202a; }
+
+        /* display-settings button */
+        .display-btn {
+            background-color: #ff375f;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(255, 55, 95, 0.6);
+        }
+        .display-btn:hover { background-color: #ff6482; }
+
+        /* update-cache: vivid gradient */
+        #updateCache {
+            background-image: linear-gradient(135deg, #30d158, #64d2ff);
+            background-color: transparent;
+            color: #062012;
+            font-weight: 800;
+        }
+        #updateCache:hover { filter: brightness(1.15); }
+
+        /* popup close buttons: one vivid color per popup */
+        #close-about     { background-color: #0a84ff; color: #fff; }
+        #close-about:hover     { background-color: #409cff; }
+        #close-guide     { background-color: #06b6d4; color: #fff; }
+        #close-guide:hover     { background-color: #22d3ee; color: #06202a; }
+        #close-settings  { background-color: #ff9500; color: #fff; }
+        #close-settings:hover  { background-color: #ffb340; color: #2a1500; }
+        #close-theme     { background-color: #bf5af2; color: #fff; }
+        #close-theme:hover     { background-color: #d28bff; }
+        #close-pkg       { background-color: #30d158; color: #062012; }
+        #close-pkg:hover       { background-color: #5ee08a; }
+        #close-fanChoose { background-color: #ffd60a; color: #2a2200; }
+        #close-fanChoose:hover { background-color: #ffe566; }
+        #close-display   { background-color: #ff375f; color: #fff; }
+        #close-display:hover   { background-color: #ff6482; }
+
+        /* display settings popup rows */
+        #display-popup .disp-row { margin-bottom: 14px; }
+        #display-popup .disp-row p {
+            margin: 0;
+            width: 11rem;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        #display-popup .disp-row input { flex: 1; margin: 0 8px; }
+        #display-popup .disp-val {
+            min-width: 2.6rem;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffd60a;
         }
 
         /* elmasry-ticker: developer name + phone scrolling with rainbow text */
@@ -324,8 +393,10 @@
             background-clip: text;
             color: transparent;
             -webkit-text-fill-color: transparent;
-            animation: elmasry-ticker-move 16s linear infinite,
-                elmasry-rainbow-text 3s linear infinite;
+            animation: elmasry-rainbow-text 3s linear infinite;
+        }
+        #elmasry-ticker {
+            animation: elmasry-ticker-move 16s linear infinite;
         }
         @keyframes elmasry-ticker-move {
             from { transform: translateX(100vw); }
@@ -368,7 +439,7 @@
                         </svg>
                     </button>
                     <button onclick="guidePopup()"
-                        class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        class="guide-btn p-2 rounded-lg transition-colors"
                         title="Guide">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -389,6 +460,23 @@
                             <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
                             <path
                                 d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z" />
+                        </svg>
+                    </button>
+                    <button onclick="displayPopup()"
+                        class="display-btn h-10 p-2 inline-flex items-center justify-center rounded-lg transition-colors"
+                        title="Display settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            viewBox="0 0 24 24">
+                            <line x1="21" y1="4" x2="14" y2="4" />
+                            <line x1="10" y1="4" x2="3" y2="4" />
+                            <line x1="21" y1="12" x2="12" y2="12" />
+                            <line x1="8" y1="12" x2="3" y2="12" />
+                            <line x1="21" y1="20" x2="16" y2="20" />
+                            <line x1="12" y1="20" x2="3" y2="20" />
+                            <line x1="14" y1="2" x2="14" y2="6" />
+                            <line x1="8" y1="10" x2="8" y2="14" />
+                            <line x1="16" y1="18" x2="16" y2="22" />
                         </svg>
                     </button>
                 </div>
@@ -551,7 +639,7 @@
                                     </svg>
                                 </button>
                                 <button onclick="guidePopup()"
-                                    class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    class="guide-btn p-2 rounded-lg transition-colors"
                                     title="Guide">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="none"
                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -573,6 +661,23 @@
                                         <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
                                         <path
                                             d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z" />
+                                    </svg>
+                                </button>
+                                <button onclick="displayPopup()"
+                                    class="display-btn h-10 p-2 inline-flex items-center justify-center rounded-lg transition-colors"
+                                    title="Display settings">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" viewBox="0 0 24 24">
+                                        <line x1="21" y1="4" x2="14" y2="4" />
+                                        <line x1="10" y1="4" x2="3" y2="4" />
+                                        <line x1="21" y1="12" x2="12" y2="12" />
+                                        <line x1="8" y1="12" x2="3" y2="12" />
+                                        <line x1="21" y1="20" x2="16" y2="20" />
+                                        <line x1="12" y1="20" x2="3" y2="20" />
+                                        <line x1="14" y1="2" x2="14" y2="6" />
+                                        <line x1="8" y1="10" x2="8" y2="14" />
+                                        <line x1="16" y1="18" x2="16" y2="22" />
                                     </svg>
                                 </button>
                             </header>
@@ -869,6 +974,38 @@
 
     <!-- hover hint tooltip -->
     <div id="hover-tip" class="hidden"></div>
+
+    <!-- Display settings popup -->
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="display-popup-overlay">
+        <div id="display-popup"
+            class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4" id="dispHeader">Display settings</h2>
+            <div class="disp-row flex items-center">
+                <p id="dispFont">Font size</p>
+                <input type="range" id="dispFontRange" min="12" max="22" step="1" value="16">
+                <span class="disp-val" id="dispFontVal">16</span>
+            </div>
+            <div class="disp-row flex items-center">
+                <p id="dispColor">Color intensity</p>
+                <input type="range" id="dispSatRange" min="0" max="200" step="10" value="100">
+                <span class="disp-val" id="dispSatVal">100</span>
+            </div>
+            <div class="disp-row flex items-center">
+                <p id="dispContrast">Contrast</p>
+                <input type="range" id="dispConRange" min="50" max="150" step="5" value="100">
+                <span class="disp-val" id="dispConVal">100</span>
+            </div>
+            <div class="disp-row flex items-center">
+                <p id="dispSpeed">Rainbow speed (s/cycle)</p>
+                <input type="range" id="dispSpeedRange" min="1" max="10" step="1" value="4">
+                <span class="disp-val" id="dispSpeedVal">4</span>
+            </div>
+            <button onclick="displayPopup()"
+                class="mt-6 w-full p-3 rounded font-semibold transition-colors"
+                id="close-display">Close</button>
+        </div>
+    </div>
 
     <!-- Settings popup -->
     <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"

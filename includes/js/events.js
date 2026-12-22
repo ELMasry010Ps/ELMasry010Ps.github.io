@@ -231,6 +231,55 @@ document.addEventListener('mouseout', function (e) {
     if (!hintKeyFor(e.relatedTarget)) hoverTip.style.display = 'none';
 });
 
+// Display settings popup
+function displayPopup() {
+    toggleVisibility(ui.displayPopupOverlay.id);
+}
+
+// Display controls: font size, color intensity, contrast, rainbow speed (whole host)
+var dispRainbowSel = '#settings-popup, #about-popup, #guide-popup, #pkg-popup, #theme-popup, #choose-fanThreshold, [id^="choosejb"], #exploit-status-panel, #DebugConsole, #chooseGoldHEN, #chooseExploitChain, #chooselang, .payload-card .payloadContainer > div, #elmasry-clock, #elmasry-ticker span, #pslogo #ps-logo-container::before';
+
+function applyDisplay() {
+    var fs = parseFloat(storage.getString('dispFont', '16'));
+    var sat = parseFloat(storage.getString('dispSat', '100'));
+    var con = parseFloat(storage.getString('dispCon', '100'));
+    var spd = parseFloat(storage.getString('dispSpeed', '4'));
+    document.documentElement.style.fontSize = fs + 'px';
+    var filt = (sat === 100 && con === 100) ? '' : 'saturate(' + sat + '%) contrast(' + con + '%)';
+    document.documentElement.style.filter = filt;
+    document.documentElement.style.webkitFilter = filt;
+    var st = document.getElementById('dispSpeedStyle');
+    if (!st) {
+        st = document.createElement('style');
+        st.id = 'dispSpeedStyle';
+        document.head.appendChild(st);
+    }
+    st.textContent = dispRainbowSel + ' { animation-duration: ' + spd + 's !important; }';
+    var pairs = [['dispFontRange', 'dispFontVal', fs], ['dispSatRange', 'dispSatVal', sat],
+        ['dispConRange', 'dispConVal', con], ['dispSpeedRange', 'dispSpeedVal', spd]];
+    for (var i = 0; i < pairs.length; i++) {
+        var r = document.getElementById(pairs[i][0]);
+        if (r) r.value = pairs[i][2];
+        var v = document.getElementById(pairs[i][1]);
+        if (v) v.textContent = pairs[i][2];
+    }
+}
+
+function bindDisp(rangeId, key) {
+    var el = document.getElementById(rangeId);
+    if (!el) return;
+    el.addEventListener('input', function () {
+        storage.set(key, el.value);
+        applyDisplay();
+    });
+}
+
+bindDisp('dispFontRange', 'dispFont');
+bindDisp('dispSatRange', 'dispSat');
+bindDisp('dispConRange', 'dispCon');
+bindDisp('dispSpeedRange', 'dispSpeed');
+applyDisplay();
+
 function settingsPopup() {
     toggleVisibility(ui.settingsPopupOverlay.id);
 }

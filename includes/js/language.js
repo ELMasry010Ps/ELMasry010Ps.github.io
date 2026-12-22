@@ -167,6 +167,16 @@ function applyLanguage(lang) {
         updateText(ui.pkgPopup.querySelector('#pkgSendBtn'), 'pkgSend');
         updateText(ui.pkgPopup.querySelector('#close-pkg'), 'closeButton');
     }
+
+    // Display settings popup
+    if (ui.displayPopup) {
+        updateText(ui.displayPopup.querySelector('#dispHeader'), 'dispHeader');
+        updateText(ui.displayPopup.querySelector('#dispFont'), 'dispFont');
+        updateText(ui.displayPopup.querySelector('#dispColor'), 'dispColor');
+        updateText(ui.displayPopup.querySelector('#dispContrast'), 'dispContrast');
+        updateText(ui.displayPopup.querySelector('#dispSpeed'), 'dispSpeed');
+        updateText(ui.displayPopup.querySelector('#close-display'), 'closeButton');
+    }
     updateText(ui.bareboneJbBtn, 'bareboneJB');
 
     // Fan Threshold

@@ -73,6 +73,8 @@ var ui = {
   aboutPopup: document.getElementById('about-popup'),
   guidePopupOverlay: document.getElementById('guide-popup-overlay'),
   guidePopup: document.getElementById('guide-popup'),
+  displayPopupOverlay: document.getElementById('display-popup-overlay'),
+  displayPopup: document.getElementById('display-popup'),
   pkgPopupOverlay: document.getElementById('pkg-popup-overlay'),
   pkgPopup: document.getElementById('pkg-popup'),
   settingsPopupOverlay: document.getElementById('settings-popup-overlay'),
