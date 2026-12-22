@@ -13,7 +13,7 @@ window.lang = {
     "payloadsLinuxHeader": "Linux",
     "payloadsCustomHeader": "Custom",
     "customPayloadUpload": "Upload a custom payload file",
-    "aboutVersion": "Version: 2.0",
+    "aboutVersion": "Version: V5 Gold",
     "aboutDescription": "A feature-rich web interface for jailbreaking your PS4.",
     "hostedOn": "Hosted on GitHub",
     "closeButton": "Close",
