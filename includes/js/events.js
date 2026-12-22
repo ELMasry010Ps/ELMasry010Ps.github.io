@@ -199,18 +199,24 @@ function sendPkg() {
 // Hover hint tooltip: shows how an option works (tab buttons + payload cards)
 var hoverTip = document.getElementById('hover-tip');
 
-function hintKeyFor(el) {
+function hintDataFor(el) {
+    var data = { key: null, desc: null };
     while (el && el !== document.body) {
-        if (el.getAttribute && el.getAttribute('data-hint')) return el.getAttribute('data-hint');
+        if (el.getAttribute) {
+            if (!data.key) data.key = el.getAttribute('data-hint');
+            if (!data.desc) data.desc = el.getAttribute('data-hint-desc');
+            if (data.key && data.desc) break;
+        }
         el = el.parentNode;
     }
-    return null;
+    return data;
 }
 
 function showHoverTip(e) {
     if (!hoverTip || !e) return;
-    var key = hintKeyFor(e.target);
-    var text = key ? ((window.lang && window.lang[key]) || '') : '';
+    var d = hintDataFor(e.target);
+    var flow = d.key ? ((window.lang && window.lang[d.key]) || '') : '';
+    var text = d.desc ? (flow ? d.desc + '\n' + flow : d.desc) : flow;
     if (!text) { hoverTip.style.display = 'none'; return; }
     hoverTip.textContent = text;
     hoverTip.style.display = 'block';
@@ -228,7 +234,7 @@ function showHoverTip(e) {
 document.addEventListener('mouseover', showHoverTip);
 document.addEventListener('mouseout', function (e) {
     if (!hoverTip) return;
-    if (!hintKeyFor(e.relatedTarget)) hoverTip.style.display = 'none';
+    if (!hintDataFor(e.relatedTarget).key) hoverTip.style.display = 'none';
 });
 
 // Display settings popup

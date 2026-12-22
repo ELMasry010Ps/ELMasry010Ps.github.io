@@ -1,0 +1,18 @@
+{
+    "name": "ELMasry010 PS4 Host",
+    "short_name": "ELMasry010",
+    "description": "ELMasry010 is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.",
+    "start_url": "/index.html",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#190c01",
+    "theme_color": "#ba8539",
+    "icons": [
+        {
+            "src": "/assets/favicon.png",
+            "sizes": "256x256",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

@@ -131,6 +131,7 @@ function renderPayloads(payloads) {
             payloadCard.dataset.payloadId = payload.id;
             payloadCard.dataset.hint = payload.id === "PkgInstaller" ? "hintPkg"
                 : (payload.url ? "hintOpenUrl" : "hintSend");
+            payloadCard.dataset.hintDesc = payload.description || '';
 
             var specificFwHtml = payload.specificFW ? '<p style="color: orange;">' + payload.specificFW + '</p>' : '';
             var internetRequiredHtml = payload.requiresInternet

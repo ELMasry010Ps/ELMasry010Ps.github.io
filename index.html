@@ -27,6 +27,9 @@
         content="ELMasry010 is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
     <meta name="twitter:image" content="./assets/background.jpg">
     <link rel="icon" href="./assets/favicon.png" type="image/png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#ba8539">
+    <link rel="apple-touch-icon" href="./assets/favicon.png">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
     <script>
@@ -188,6 +191,7 @@
             z-index: 60;
             max-width: 270px;
             pointer-events: none;
+            white-space: pre-line;
             background: rgba(25, 12, 1, 0.95);
             color: #f5e9c9;
             border: 1px solid #ba8539;
@@ -1388,6 +1392,14 @@
             tick();
             setInterval(tick, 1000);
         })();
+    </script>
+    <script>
+        // modern-browser offline shell (PS4 browser ignores this and keeps AppCache)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('./sw.js').catch(function () {});
+            });
+        }
     </script>
 </body>
 

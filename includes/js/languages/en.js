@@ -46,7 +46,7 @@ window.lang = {
     "hintTools": "Tools: utilities you send to the PS4 (FTP, toolbox, cheat copy...). Click a card to send it.",
     "hintHomebrew": "Homebrew: apps and stores for your PS4. Click a card to send or open it.",
     "hintMods": "Mods: game mod menus and trainers. Run WebRTE from the Tools tab first, then open the trainer.",
-    "hintLinux": "Linux: loaders and images to boot Linux on supported firmwares.",
+    "hintLinux": "Linux: loaders and images to boot Linux on supported firmwares. Click a card to send it.",
     "hintAdvanced": "Advanced: debug payloads. Enable them first from Options -> Show advanced payloads.",
     "hintCustom": "Custom: send your own .bin payload file from this device to the PS4.",
     "hintSend": "How it works: click - the host sends this payload to your PS4 over the LAN (binloader port 9090).",
