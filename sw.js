@@ -96,8 +96,8 @@ function getStrategy(request) {
         return STRATEGIES.networkFirst;
     }
 
-    // Static assets - Cache First
-    if (pathname.match(/\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|manifest|json)$/)) {
+    // Static media - Cache First (JS/CSS/JSON deliberately excluded: they must update after deploys)
+    if (pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot)$/)) {
         return STRATEGIES.cacheFirst;
     }
 

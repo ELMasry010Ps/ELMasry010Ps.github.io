@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v2.4
-# build 2026-12-23-rainbow-ui
+# build 2026-12-23-cleanup
 # Generated on 2026-12-17
 
 CACHE:
@@ -64,10 +64,6 @@ CACHE:
 ../../../includes/css/layouts/compact.css
 ../../../includes/css/colors/default.css
 ../../../includes/css/colors/vibrant.css
-../../../includes/assets/icons/cat-paw-btns.svg
-../../../includes/assets/icons/cat-paw.svg
-../../../includes/assets/icons/peeking-cat.svg
-../../../includes/assets/icons/cat-face.svg
 ../../../assets/favicon.png
 ../../../src/cssfontface/workers.js
 ../../../src/cssfontface/lapse.js

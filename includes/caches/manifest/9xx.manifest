@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v2.6
-# build 2026-12-23-rainbow-ui
+# build 2026-12-23-cleanup
 # Generated on 2026-12-17
 
 CACHE:
@@ -26,7 +26,6 @@ CACHE:
 ../../../includes/js/utilities.js
 ../../../includes/js/languages/ar.js
 ../../../includes/js/languages/en.js
-../../../includes/assets/icons/webkitty.svg
 ../../../assets/favicon.png
 ../../../includes/js/deliverPayload.js
 ../../../includes/payloads/Bins/WebRTE.bin
@@ -66,10 +65,6 @@ CACHE:
 ../../../includes/css/layouts/compact.css
 ../../../includes/css/colors/default.css
 ../../../includes/css/colors/vibrant.css
-../../../includes/assets/icons/cat-paw-btns.svg
-../../../includes/assets/icons/cat-paw.svg
-../../../includes/assets/icons/peeking-cat.svg
-../../../includes/assets/icons/cat-face.svg
 ../../../src/psfree-lapse/alert.mjs
 ../../../src/psfree-lapse/config.mjs
 ../../../src/psfree-lapse/psfree.mjs
