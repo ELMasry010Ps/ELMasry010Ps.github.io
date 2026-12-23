@@ -12,7 +12,37 @@
             "src": "/assets/favicon.png",
             "sizes": "256x256",
             "type": "image/png",
-            "purpose": "any"
+            "purpose": "any maskable"
         }
-    ]
+    ],
+    "categories": ["utilities", "developer"],
+    "shortcuts": [
+        {
+            "name": "Tools",
+            "short_name": "Tools",
+            "description": "Access PS4 tools and utilities",
+            "url": "/index.html#tools",
+            "icons": [{ "src": "/assets/favicon.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Homebrew",
+            "short_name": "Homebrew",
+            "description": "Homebrew apps and stores",
+            "url": "/index.html#homebrew",
+            "icons": [{ "src": "/assets/favicon.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Mods",
+            "short_name": "Mods",
+            "description": "Game mods and trainers",
+            "url": "/index.html#mods",
+            "icons": [{ "src": "/assets/favicon.png", "sizes": "192x192" }]
+        }
+    ],
+    "prefer_related_applications": false,
+    "related_applications": [],
+    "screenshots": [],
+    "launch_handler": {
+        "client_mode": "focus-existing"
+    }
 }

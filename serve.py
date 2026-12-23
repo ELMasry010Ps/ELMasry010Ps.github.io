@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Serve the ELMasry010 PS4 host over HTTP with correct MIME types.
+"""Serve the ELMasry010 PS4 host over HTTP with correct MIME types and security headers.
 
 AppCache requires the manifest to be served as `text/cache-manifest`;
 Python's http.server doesn't know that extension, so we add it here.
@@ -19,6 +19,16 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 mimetypes.add_type('text/cache-manifest', '.manifest')
 # Payload loader bins/elfs are fetched as binary.
 mimetypes.add_type('application/octet-stream', '.elf')
+# WebAssembly for future use
+mimetypes.add_type('application/wasm', '.wasm')
+
+# Security Headers (no CSP: the host relies on inline handlers and inline scripts)
+SECURITY_HEADERS = {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
+}
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -28,10 +38,28 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         # PS4 WebKit: no CORS surprises on same-origin LAN host.
         self.send_header('Cache-Control', 'no-store')
+        # Security headers
+        for header, value in SECURITY_HEADERS.items():
+            self.send_header(header, value)
+        # Gzip hint for compressible types
+        if self.path.endswith(('.js', '.css', '.html', '.json', '.manifest', '.svg', '.txt', '.xml', '.webmanifest')):
+            self.send_header('Vary', 'Accept-Encoding')
         super().end_headers()
 
     def log_message(self, fmt, *args):
         sys.stderr.write('%s - %s\n' % (self.address_string(), fmt % args))
+
+    def guess_type(self, path):
+        """Override to add proper MIME types."""
+        mimetype = super().guess_type(path)
+        # Ensure manifest files have correct type
+        if path.endswith('.manifest'):
+            return 'text/cache-manifest'
+        if path.endswith('.elf'):
+            return 'application/octet-stream'
+        if path.endswith('.wasm'):
+            return 'application/wasm'
+        return mimetype
 
 
 class Server(socketserver.ThreadingTCPServer):
