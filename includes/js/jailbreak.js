@@ -1,7 +1,13 @@
 // @ts-nocheck
 // Jailbreak-related functions
 async function jailbreak() {
-  if (!isPS4Console() && !devMode) return;
+  if (!isPS4Console() && !devMode) {
+    // off-console click: give feedback instead of a silent dead button,
+    // and release the lock set by the click handler so a later click works
+    user.blockJailbreak = false;
+    log("Open this page on your PS4 to start the jailbreak.", "orange");
+    return;
+  }
 
   // clear terminal
   ui.consoleElement.textContent = '';
