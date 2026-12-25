@@ -262,7 +262,7 @@ function applyDisplay() {
     const filt = (sat === 100 && con === 100) ? '' : `saturate(${sat}%) contrast(${con}%)`;
     document.documentElement.style.filter = filt;
     document.documentElement.style.webkitFilter = filt;
-    const st = document.getElementById('dispSpeedStyle');
+    let st = document.getElementById('dispSpeedStyle');
     if (!st) {
         const newSt = document.createElement('style');
         newSt.id = 'dispSpeedStyle';

@@ -18,10 +18,10 @@
         colorStylesheet.setAttribute('href', `./includes/css/colors/${savedColor}.css`);
     }
 
-    // 2. Text direction (RTL/LTR)
-    const rtlLangs = ['ar', 'fa'];
+    // 2. Text direction (RTL/LTR) — window.* so language.js can read it (IIFE scopes const)
+    window.rtlLangs = ['ar', 'fa'];
     const lang = localStorage.getItem('language');
-    document.dir = rtlLangs.includes(lang) ? 'rtl' : 'ltr';
+    document.dir = window.rtlLangs.includes(lang) ? 'rtl' : 'ltr';
 
     // 3. HTTPS Redirect logic for PS4
     const dontHttps = localStorage.getItem('dontHTTPS') === '1';
