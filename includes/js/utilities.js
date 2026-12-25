@@ -5,7 +5,7 @@
  * @param {number} ms - Milliseconds to sleep (defaults to 0)
  * @returns {Promise} Resolves after the specified duration
  */
-export function sleep(ms = 0) {
+function sleep(ms = 0) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
@@ -16,7 +16,7 @@ export function sleep(ms = 0) {
  * @param {boolean} devMode - Whether to log debug info
  * @returns {Promise} Resolves when script is loaded
  */
-export function getScript(source, isModule = false, devMode = false) {
+function getScript(source, isModule = false, devMode = false) {
     return new Promise((resolve, reject) => {
         const gs = document.createElement('script');
         gs.src = source;
@@ -37,7 +37,7 @@ export function getScript(source, isModule = false, devMode = false) {
  * @param {boolean} devMode - Whether to log debug info
  * @returns {Promise} Resolves when script signals readiness
  */
-export function loadScript(script_js, isModule = false, devMode = false) {
+function loadScript(script_js, isModule = false, devMode = false) {
     window.script_loaded = 0;
     return getScript(script_js, isModule, devMode).then(() => {
         return new Promise(resolve => {
@@ -57,7 +57,7 @@ export function loadScript(script_js, isModule = false, devMode = false) {
  * Checks if the current page is served over HTTPS.
  * @returns {boolean} True if HTTPS, false otherwise
  */
-export function isHttps() {
+function isHttps() {
     return window.location.protocol === 'https:';
 }
 
@@ -67,13 +67,11 @@ export function isHttps() {
  * @param {string} [color] - Optional color style
  * @param {Element} [consoleEl] - Optional console element
  */
-export function log(message, color, consoleEl) {
-    let consoleElement = consoleEl ? consoleEl : ui ? ui.consoleElement : undefined;
-
-    // Fallback: look for console element in the DOM
-    if (!consoleElement) {
-        consoleElement = typeof ui === 'undefined' ? document.getElementById('console') : undefined;
-    }
+function log(message, color, consoleEl) {
+    // typeof-guard: initial.js declares `ui` and may run after this file
+    let consoleElement = consoleEl
+        || (typeof ui !== 'undefined' && ui && ui.consoleElement)
+        || document.getElementById('console');
 
     if (typeof user !== 'undefined' && user.clearLog && consoleElement) {
         consoleElement.textContent = '';
@@ -94,7 +92,7 @@ export function log(message, color, consoleEl) {
  * @param {boolean} [defaultValue] - Default if not set
  * @returns {boolean} The stored value or default
  */
-export function getReloadAfterJbValue(defaultValue) {
+function getReloadAfterJbValue(defaultValue) {
     return storage.getBoolean('reloadAfterJb', defaultValue);
 }
 
@@ -104,7 +102,7 @@ export function getReloadAfterJbValue(defaultValue) {
  * @param {boolean} isSuccess - true when the jailbreak succeeds
  * @param {boolean} revert    - true to decrement counters
  */
-export function updateJbStats(attempt, isSuccess, revert) {
+function updateJbStats(attempt, isSuccess, revert) {
     const total = storage.getNumber('jbTotal', 0);
     const success = storage.getNumber('jbSuccess', 0);
 
@@ -136,7 +134,7 @@ export function updateJbStats(attempt, isSuccess, revert) {
  * Handles cleanup, stats update, and optional page reload.
  * @param {string} [statusMessage] - Optional success message
  */
-export function jailbreakSuccess(statusMessage) {
+function jailbreakSuccess(statusMessage) {
     const isBinLoader = storage.session.getBoolean('binloader', false);
 
     if (storage.session.getBoolean('jailbreakNow', true)) {
@@ -169,7 +167,7 @@ export function jailbreakSuccess(statusMessage) {
  * @param {string} ip - IP address to check
  * @returns {boolean} True if it's a local IP
  */
-export function isLocalIP(ip) {
+function isLocalIP(ip) {
     if (ip === 'localhost' || ip === '::1' || ip === '::ffff:127.0.0.1') {
         return true;
     }
@@ -181,7 +179,7 @@ export function isLocalIP(ip) {
  * @param {string} id - Element ID to toggle
  * @param {boolean} [show] - true to show, false to hide, undefined to toggle
  */
-export function toggleVisibility(id, show) {
+function toggleVisibility(id, show) {
     const el = document.getElementById(id);
     if (el === null) {
         console.warn(`[toggleVisibility] Element not found: ${id}`);
