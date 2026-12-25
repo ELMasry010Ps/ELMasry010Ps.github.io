@@ -2,3 +2,5 @@
 desktop.ini
 desktop.ico
 .icons/
+*.zip
+$FolderiChanger*

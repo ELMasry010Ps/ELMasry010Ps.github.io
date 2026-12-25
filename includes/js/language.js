@@ -1,36 +1,39 @@
 function loadLanguage() {
-    var langRadio = document.querySelector('input[name="language"][value="' + user.currentLanguage + '"]');
+    const langRadio = document.querySelector('input[name="language"][value="' + user.currentLanguage + '"]');
     if (!langRadio) {
         user.currentLanguage = 'en';
-        langRadio = document.querySelector('input[name="language"][value="en"]');
+        const fallbackRadio = document.querySelector('input[name="language"][value="en"]');
+        if (fallbackRadio) fallbackRadio.checked = true;
+    } else if (langRadio) {
+        langRadio.checked = true;
     }
-    if (langRadio) langRadio.checked = true;
 
-    var selectedLanguage = user.currentLanguage;
-    return new Promise(function (resolve, reject) {
-        function loadScript(language, onLoad) {
-            var langScript = document.getElementById("langScript");
+    const selectedLanguage = user.currentLanguage;
+    return new Promise((resolve, reject) => {
+        function loadScript(lang, onLoad) {
+            const langScript = document.getElementById("langScript");
             if (langScript) langScript.remove();
 
-            var script = document.createElement('script');
-            script.src = './includes/js/languages/' + language + '.js';
+            const script = document.createElement('script');
+            script.src = './includes/js/languages/' + lang + '.js';
             script.id = "langScript";
             script.onload = onLoad;
-            script.onerror = function () { reject(new Error('Failed to load ' + language)); };
+            script.onerror = () => reject(new Error('Failed to load ' + lang));
             document.head.appendChild(script);
         }
 
         function loadSelectedLanguage(englishStrings) {
-            loadScript(selectedLanguage, function () {
-                var selectedStrings = window.lang;
-                var combinedStrings = {};
-                var key;
-                for (key in englishStrings) {
+            loadScript(selectedLanguage, () => {
+                const selectedStrings = window.lang;
+                const combinedStrings = {};
+                const keys = Object.keys(englishStrings);
+                for (const key of keys) {
                     if (Object.prototype.hasOwnProperty.call(englishStrings, key)) {
                         combinedStrings[key] = englishStrings[key];
                     }
                 }
-                for (key in selectedStrings) {
+                const selectedKeys = Object.keys(selectedStrings);
+                for (const key of selectedKeys) {
                     if (Object.prototype.hasOwnProperty.call(selectedStrings, key)) {
                         combinedStrings[key] = selectedStrings[key];
                     }
@@ -41,10 +44,10 @@ function loadLanguage() {
         }
 
         if (selectedLanguage === 'en') {
-            loadScript('en', function () { resolve(window.lang); });
+            loadScript('en', () => resolve(window.lang));
         } else {
-            loadScript('en', function () {
-                var englishStrings = window.lang;
+            loadScript('en', () => {
+                const englishStrings = window.lang;
                 loadSelectedLanguage(englishStrings);
             });
         }
@@ -73,12 +76,12 @@ function applyLanguage(lang) {
     }
 
     /**
-     * Safely updates element textContent only if translation exists and is non-empty.
+     * Safely updates element text only if translation exists and is non-empty.
      */
     function updateText(element, key) {
         var translation = strings[key];
         if (element && translation) {
-            element.innerHTML = translation;
+            element.textContent = translation;
         }
     }
 

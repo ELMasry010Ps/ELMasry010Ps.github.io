@@ -1,47 +1,72 @@
-// sw.js - Modern Service Worker using Workbox patterns (vanilla implementation)
-// ELMasry010: Offline shell for modern browsers.
-// The PS4 browser ignores this (no SW support) and keeps using AppCache.
+// sw.js - Service Worker with Workbox-inspired patterns for ELMasry010
+// ELMasry010: Offline shell for PS4 browser (limited SW support)
+// Provides offline caching for static assets and fallback for navigation
 
 const CACHE_NAME = 'elmasry010-v2';
-const CACHE_VERSION = '2.0.0';
+const CACHE_VERSION = '2.1.0';
+// Single cache id: install/precache, fetch and maintenance must agree on it
+const CURRENT_CACHE = CACHE_NAME + '-' + CACHE_VERSION;
 
-// Files to precache on install
+// === Precise precache list (version-busted URLs should be updated in build step) ===
 const PRECACHE_URLS = [
+    // HTML & app shell
     './',
     './index.html',
     './cache.html',
+    // Manifest & web app metadata
     './manifest.json',
-    './assets/background.jpg',
-    './assets/favicon.png',
+    // Core CSS (layouts + colors)
     './includes/css/layouts/index.css',
     './includes/css/layouts/compact.css',
     './includes/css/colors/default.css',
     './includes/css/colors/vibrant.css',
+    // Core JS modules (small, essential for init)
     './includes/js/storage.js',
     './includes/js/testMode.js',
-    './includes/js/firmware.js',
-    './includes/js/utilities.js',
-    './includes/js/HENs.js',
-    './includes/js/checkFw.js',
-    './includes/js/initial.js',
-    './includes/js/cache.js',
-    './includes/js/deliverPayload.js',
-    './includes/js/payloadsList.js',
-    './includes/js/design.js',
-    './includes/js/language.js',
-    './includes/js/autoJbRetry.js',
-    './includes/js/events.js',
-    './includes/js/payloadsHandler.js',
-    './includes/js/jailbreak.js',
-    './includes/js/jailbreak-legacy.js',
-    './includes/js/languages/ar.js',
-    './includes/js/languages/en.js',
-    './includes/js/early-init.js'
+    './includes/js/early-init.js',
+    // Static assets
+    './assets/background.jpg',
+    './assets/favicon.png',
 ];
 
-// Cache strategies
+// === Cache name with version for cache busting ===
+self.addEventListener('install', event => {
+    event.waitUntil(
+        caches.open(CURRENT_CACHE)
+            .then(cache => {
+                // Use Promise.allSettled so one failure doesn't break install
+                return Promise.allSettled(
+                    PRECACHE_URLS.map(url => cache.add(url).catch(err => {
+                        console.warn('[SW] Failed to precache:', url, err);
+                    }))
+                );
+            })
+            // Activate the new SW immediately so pages control is instant
+            .then(() => self.skipWaiting())
+    );
+});
+
+// === Clean up old caches on activate ===
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys()
+            .then(keys => {
+                // Delete any cache that doesn't start with the current CACHE_NAME
+                return Promise.all(
+                    keys
+                        .filter(key => !key.startsWith(CACHE_NAME + '-'))
+                        .map(key => caches.delete(key))
+                );
+            })
+            // Claim clients so the SW controls all pages immediately
+            // (no forced client.navigate: reloading tabs mid-use breaks the exploit flow)
+            .then(() => self.clients.claim())
+    );
+});
+
+// === Fetch event: apply strategy based on URL pathname ===
 const STRATEGIES = {
-    // Cache First - for static assets (CSS, JS, images, fonts)
+    // Cache First - for static assets that don't change often
     cacheFirst: async (request, cache) => {
         const cached = await cache.match(request);
         if (cached) return cached;
@@ -52,52 +77,78 @@ const STRATEGIES = {
             }
             return response;
         } catch (err) {
+            console.error('[SW] Cache-first fetch failed:', err);
             return new Response('Offline', { status: 503 });
         }
     },
 
-    // Network First - for HTML pages (always fresh)
+    // Network First - for HTML pages (always get fresh content, fallback to cache)
     networkFirst: async (request, cache) => {
         try {
             const response = await fetch(request);
             if (response.ok) {
-                cache.put(request, response.clone());
+                // Clone and store in cache for offline fallback
+                const responseClone = response.clone();
+                cache.put(request, responseClone).catch(err =>
+                    console.warn('[SW] Failed to cache network response:', err)
+                );
             }
             return response;
         } catch (err) {
+            // Fallback to cache when network is unavailable
             const cached = await cache.match(request);
             if (cached) return cached;
-            // Fallback to index.html for navigation requests
+            // For navigation requests, fallback to index.html
             if (request.mode === 'navigate') {
-                return cache.match('./index.html');
+                try {
+                    const indexResponse = await fetch('./index.html');
+                    if (indexResponse.ok) {
+                        const cloned = indexResponse.clone();
+                        cache.put(request, cloned);
+                    }
+                    return indexResponse;
+                } catch (e) {
+                    console.error('[SW] Network-first fallback failed:', e);
+                }
             }
             return new Response('Offline', { status: 503 });
         }
     },
 
-    // Stale While Revalidate - for API/data that can be slightly stale
+    // Stale While Revalidate - for scripts/JSON that can be slightly stale
     staleWhileRevalidate: async (request, cache) => {
         const cached = await cache.match(request);
         const fetchPromise = fetch(request).then(response => {
-            if (response.ok) cache.put(request, response.clone());
+            if (response.ok) {
+                cache.put(request, response.clone());
+            }
             return response;
         }).catch(() => cached);
         return cached || fetchPromise;
     }
 };
 
-// Determine strategy based on request
 function getStrategy(request) {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
-    // HTML pages - Network First
+    // Navigation requests or .html - Network First
     if (request.mode === 'navigate' || pathname.endsWith('.html')) {
         return STRATEGIES.networkFirst;
     }
 
-    // Static media - Cache First (JS/CSS/JSON deliberately excluded: they must update after deploys)
-    if (pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot)$/)) {
+    // Preferred media types - Cache First
+    if (pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|webp|avif)$/)) {
+        return STRATEGIES.cacheFirst;
+    }
+
+    // JS and CSS - Stale While Revalidate (update in background)
+    if (pathname.match(/\.(js|css)(\?.*)?$/)) {
+        return STRATEGIES.staleWhileRevalidate;
+    }
+
+    // Fonts - Cache First
+    if (pathname.match(/\.(woff|woff2|ttf|eot)(\?.*)?$/)) {
         return STRATEGIES.cacheFirst;
     }
 
@@ -105,92 +156,82 @@ function getStrategy(request) {
     return STRATEGIES.staleWhileRevalidate;
 }
 
-// Install event - precache core assets
-self.addEventListener('install', event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => {
-                // Use Promise.allSettled so one failure doesn't break everything
-                return Promise.allSettled(
-                    PRECACHE_URLS.map(url => cache.add(url).catch(err => {
-                        console.warn('[SW] Failed to precache:', url, err);
-                    }))
-                );
-            })
-            .then(() => self.skipWaiting())
-    );
-});
-
-// Activate event - clean old caches
-self.addEventListener('activate', event => {
-    event.waitUntil(
-        caches.keys()
-            .then(keys => Promise.all(
-                keys
-                    .filter(key => key !== CACHE_NAME)
-                    .map(key => caches.delete(key))
-            ))
-            .then(() => self.clients.claim())
-    );
-});
-
-// Fetch event - apply appropriate strategy
 self.addEventListener('fetch', event => {
     const request = event.request;
 
     // Only handle GET requests
     if (request.method !== 'GET') return;
 
-    // Only handle same-origin requests
-    if (new URL(request.url).origin !== self.location.origin) return;
-
-    // Skip chrome-extension and other non-http(s) schemes
+    // Only handle HTTP/HTTPS requests same-origin
     if (!request.url.startsWith('http')) return;
+    try {
+        const parsed = new URL(request.url);
+        if (parsed.origin !== self.location.origin && parsed.origin !== 'null') return;
+    } catch (e) {
+        return;
+    }
 
     const strategy = getStrategy(request);
 
     event.respondWith(
         (async () => {
-            const cache = await caches.open(CACHE_NAME);
+            const cache = await caches.open(CURRENT_CACHE);
             return strategy(request, cache);
         })()
     );
 });
 
-// Message event - for communication with clients
+// === Message event: client <-> SW communication ===
 self.addEventListener('message', event => {
     if (event.data && event.data.type === 'SKIP_WAITING') {
         self.skipWaiting();
     }
     if (event.data && event.data.type === 'GET_VERSION') {
-        event.ports[0].postMessage({ version: CACHE_VERSION });
+        try {
+            event.ports[0].postMessage({ version: CACHE_VERSION });
+        } catch (e) {
+            // No port listener, ignore
+        }
+    }
+    if (event.data && event.data.type === 'PRECACHE_UPDATE') {
+        // Client asked to update a precache URL
+        const { url, revision } = event.data;
+        // Could trigger a rebuild/redeploy flow here
+        console.log('[SW] Precache update requested:', url, revision);
     }
 });
 
-// Background Sync for failed requests (when supported)
+// === Background Sync for payload retry (when PS4 browser supports it) ===
 self.addEventListener('sync', event => {
     if (event.tag === 'payload-retry') {
         event.waitUntil(retryFailedPayloads());
     }
-});
-
-async function retryFailedPayloads() {
-    // Placeholder for future background sync implementation
-    console.log('[SW] Background sync triggered');
-}
-
-// Periodic cache cleanup (optional)
-self.addEventListener('periodicsync', event => {
     if (event.tag === 'cache-cleanup') {
         event.waitUntil(cleanupOldCaches());
     }
 });
 
-async function cleanupOldCaches() {
-    const cache = await caches.open(CACHE_NAME);
+async function retryFailedPayloads() {
+    console.log('[SW] Background sync: retrying failed payload loads');
+    // In a real implementation, this would queue payload requests
+    // that failed due to network issues and retry them when back online.
+    // PS4 browser limitations mean this is mostly non-functional for ELF/bin payloads,
+    // but we keep the skeleton for future use.
+}
+
+// === Periodic cache management ===
+self.addEventListener('periodicsync', event => {
+    if (event.tag === 'cache-maintenance') {
+        event.waitUntil(maintainCache());
+    }
+});
+
+async function maintainCache() {
+    const cache = await caches.open(CURRENT_CACHE);
     const keys = await cache.keys();
     const now = Date.now();
-    const MAX_AGE = 30 * 24 * 60 * 60 * 1000; // 30 days
+    // Keep only recent entries (90 days max)
+    const MAX_AGE = 90 * 24 * 60 * 60 * 1000;
 
     for (const request of keys) {
         const response = await cache.match(request);
@@ -204,4 +245,5 @@ async function cleanupOldCaches() {
             }
         }
     }
+    console.log('[SW] Cache maintenance completed, kept', keys.length, 'entries');
 }

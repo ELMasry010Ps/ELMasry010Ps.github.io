@@ -338,7 +338,7 @@ $(document).ready(function()
 		
     });
 GetRunningCUSA();
-setTimeout(function(){if(sessionStorage.runningCUSA==null){gameSTAT.innerHTML="Running Game ID: <font color=#dc3545>None Running";}},2000);
+setTimeout(function(){if(sessionStorage.runningCUSA==null){gameSTAT.textContent="Running Game ID: None Running";}},2000);
 setTimeout(autoSelGame, 4000);
 });
 
@@ -438,7 +438,7 @@ var input = sessionStorage.runningCUSA.toLowerCase();
 	else {$(this).hide();}
     });
 observer.update();
-trainerYN = $('div.d-flex').length-2;tot1.innerHTML=trainerYN;
+trainerYN = $('div.d-flex').length-2;tot1.textContent=trainerYN;
 if(trainerYN==0){
 	alert("Sorry, There Are Currently No Trainers Available For This Game");
 	document.getElementById('search-input').value = '';
@@ -469,7 +469,7 @@ function autoSelGame()
 		setTimeout(SearchRunningGame,50);}
 	});
 });
-}).fail(function(){sessionStorage.WebRTE="no";rteSTAT.innerHTML="WebRTE Payload: <font color=#dc3545>Not Loaded";});
+}).fail(function(){sessionStorage.WebRTE="no";rteSTAT.textContent="WebRTE Payload: Not Loaded";});
 setTimeout(WebRTEchecker,3000);
 }
 
@@ -537,10 +537,10 @@ PS4.GetProcessList(GetProcessListCallback, FailCallback);
 	var tid = pi.titleid.trim();
 		if(tid.startsWith("CUSA")){
 		sessionStorage.runningCUSA=tid;
-		gameSTAT.innerHTML="Running Game ID: "+tid;
+		gameSTAT.textContent="Running Game ID: "+tid;
 		setTimeout(SearchRunningGame,50);}
 	});
 });
-}).fail(function(){sessionStorage.WebRTE="no";rteSTAT.innerHTML="WebRTE Payload: <font color=#dc3545>Not Loaded";});
+}).fail(function(){sessionStorage.WebRTE="no";rteSTAT.textContent="WebRTE Payload: Not Loaded";});
 setTimeout(WebRTEchecker,3000);
 }

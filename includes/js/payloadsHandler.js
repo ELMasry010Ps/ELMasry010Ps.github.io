@@ -1,10 +1,37 @@
 // Handles payload tab loading, rendering, and dispatching.
+
+function escapeHTML(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// Allow only simple formatting tags used by payload data (<br>, <strong>, <b>).
+function safeInlineHTML(s) {
+    return escapeHTML(s)
+        .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+        .replace(/&lt;strong&gt;/gi, '<strong>')
+        .replace(/&lt;\/strong&gt;/gi, '</strong>')
+        .replace(/&lt;b&gt;/gi, '<b>')
+        .replace(/&lt;\/b&gt;/gi, '</b>');
+}
+
+function clearContainer(el) {
+    if (!el) return;
+    while (el.firstChild) {
+        el.removeChild(el.firstChild);
+    }
+}
+
 // payloads tabs
 function loadLastTab() {
     if (user.lastTab == "advanced" && !user.advancedPayloads) {
         // set last tab to tools
         user.lastTab = "tools";
-        if (ui.toolsSection) ui.toolsSection.click();
+        storage.set('lastTab', 'tools');
     }
     var targetEl = document.getElementById(user.lastTab);
     if (targetEl) toggleVisibility(targetEl.id, 1);
@@ -30,7 +57,7 @@ function saveLastTab(tab) {
     for (var key in sections) {
         if (sections.hasOwnProperty(key)) {
             if (key !== tab && sections[key] && key !== 'custom') {
-                sections[key].innerHTML = '';
+                clearContainer(sections[key]);
             }
         }
     }
@@ -106,7 +133,7 @@ function renderPayloads(payloads) {
     else if (firstCategory === 'advanced') targetContainer = ui.advancedPayloadsSection;
 
     // Clear previous elements to avoid duplication
-    if (targetContainer) targetContainer.innerHTML = '';
+    if (targetContainer) clearContainer(targetContainer);
 
     for (var i = 0; i < payloads.length; i++) {
         (function (payload) {
@@ -135,19 +162,20 @@ function renderPayloads(payloads) {
             // Arabic overrides (payloadsAr in payloadsList.js)
             var isAr = (typeof user !== 'undefined' && user.currentLanguage === 'ar');
             var arEntry = (isAr && typeof payloadsAr !== 'undefined' && payloadsAr[payload.id]) ? payloadsAr[payload.id] : null;
-            var pName = (arEntry && arEntry.name) || payload.name;
-            var pDesc = (arEntry && arEntry.description) || payload.description;
+            var pName = (arEntry && arEntry.name) || payload.name || '';
+            var pDesc = (arEntry && arEntry.description) || payload.description || '';
             var catAr = { tools: "أدوات", homebrew: "تطبيقات", mods: "تعديلات", linux: "لينكس", advanced: "متقدم", custom: "مخصص" };
             var catLabel = isAr ? (catAr[payload.category] || payload.category) : payload.category;
 
-            payloadCard.dataset.hintDesc = pDesc || '';
+            payloadCard.dataset.hintDesc = pDesc;
 
-            var specificFwHtml = payload.specificFW ? '<p style="color: orange;">' + payload.specificFW + '</p>' : '';
+            var specificFwHtml = payload.specificFW ? '<p style="color: orange;">' + safeInlineHTML(payload.specificFW) + '</p>' : '';
             var netLabel = (window.lang && window.lang.internetRequired) || 'Internet required';
+            var safeNetLabel = escapeHTML(netLabel);
             var internetRequiredHtml = payload.requiresInternet
-                ? '<span class="inline-flex items-center gap-1 text-sky-300" title="' + netLabel + '" aria-label="' + netLabel + '">' +
+                ? '<span class="inline-flex items-center gap-1 text-sky-300" title="' + safeNetLabel + '" aria-label="' + safeNetLabel + '">' +
                     '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>' +
-                    '<span>' + netLabel + '</span></span>'
+                    '<span>' + safeNetLabel + '</span></span>'
                 : '';
 
             payloadCard.innerHTML =
@@ -156,15 +184,15 @@ function renderPayloads(payloads) {
                 '<div class="flex items-start justify-between mb-4">' +
                 '<div class="flex items-center space-x-3">' +
                 '<div>' +
-                '<h3 class="text-start font-semibold text-white text-lg">' + pName + '</h3>' +
-                '<p class="text-start text-cyan-300" style="font-size: 0.75rem">' + payload.author + '</p>' +
+                '<h3 class="text-start font-semibold text-white text-lg">' + safeInlineHTML(pName) + '</h3>' +
+                '<p class="text-start text-cyan-300" style="font-size: 0.75rem">' + safeInlineHTML(payload.author || '') + '</p>' +
                 '</div>' +
                 '</div>' +
-                '<span class="px-2 py-1 rounded-full text-xs border ' + getPayloadCategoryClass(payload.category) + '">' +
-                catLabel +
+                '<span class="px-2 py-1 rounded-full text-xs border ' + escapeHTML(getPayloadCategoryClass(payload.category)) + '">' +
+                escapeHTML(catLabel || '') +
                 '</span>' +
                 '</div>' +
-                '<p class="text-start text-white/70 text-sm leading-relaxed">' + pDesc + '</p>' +
+                '<p class="text-start text-white/70 text-sm leading-relaxed">' + safeInlineHTML(pDesc) + '</p>' +
                 '<div class="flex items-center justify-between text-xs text-white/60">' +
                 specificFwHtml +
                 internetRequiredHtml +
@@ -229,13 +257,15 @@ function getPayloadCategoryClass(category) {
  * Works with rules like: "5.05, 7.00 - 8.50, 9.00 - latest"
  */
 function isPayloadSupported(payload) {
-    var userFW = parseFloat(getPs4FwVersion() || user.ps4Fw);
+    var userFW = parseFloat(getPs4FwVersion() || (typeof user !== 'undefined' && user.ps4Fw));
     if (!userFW) return false;
 
-    // If payload has explicit specificFW string
-    if (payload.specificFW.trim() == "") return true;
+    // No restriction: payload applies to all supported firmware.
+    var fwRule = (payload && payload.specificFW != null) ? String(payload.specificFW).trim() : '';
+    if (fwRule === '') return true;
+
     // Replace 'latest' with max firmware supported
-    var rawStr = payload.specificFW.replace(/latest/gi, commonMax);
+    var rawStr = fwRule.replace(/latest/gi, commonMax);
     var rules = rawStr.split(',');
 
     for (var i = 0; i < rules.length; i++) {

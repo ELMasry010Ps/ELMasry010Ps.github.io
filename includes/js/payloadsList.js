@@ -138,7 +138,6 @@ var payloadsList = [
     specificFW: "4.73 - latest",
     category: "tools",
     src: payloadsPath + "ps4-exit-idu.bin",
-    requiresInternet: true,
     requiresInternet: true
   },
   {

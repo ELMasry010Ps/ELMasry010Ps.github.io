@@ -15,34 +15,78 @@
             "purpose": "any maskable"
         }
     ],
-    "categories": ["utilities", "developer"],
+    "categories": [
+        "utilities",
+        "developer",
+        "gaming",
+        "security"
+    ],
     "shortcuts": [
         {
             "name": "Tools",
             "short_name": "Tools",
             "description": "Access PS4 tools and utilities",
             "url": "/index.html#tools",
-            "icons": [{ "src": "/assets/favicon.png", "sizes": "192x192" }]
+            "icons": [
+                {
+                    "src": "/assets/favicon.png",
+                    "sizes": "192x192"
+                }
+            ]
         },
         {
             "name": "Homebrew",
             "short_name": "Homebrew",
             "description": "Homebrew apps and stores",
             "url": "/index.html#homebrew",
-            "icons": [{ "src": "/assets/favicon.png", "sizes": "192x192" }]
+            "icons": [
+                {
+                    "src": "/assets/favicon.png",
+                    "sizes": "192x192"
+                }
+            ]
         },
         {
             "name": "Mods",
             "short_name": "Mods",
             "description": "Game mods and trainers",
             "url": "/index.html#mods",
-            "icons": [{ "src": "/assets/favicon.png", "sizes": "192x192" }]
+            "icons": [
+                {
+                    "src": "/assets/favicon.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Linux",
+            "short_name": "Linux",
+            "description": "PlayStation 4 Linux payloads",
+            "url": "/index.html#linux",
+            "icons": [
+                {
+                    "src": "/assets/favicon.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Advanced",
+            "short_name": "Advanced",
+            "description": "Advanced PS4 payloads and tools",
+            "url": "/index.html#advanced",
+            "icons": [
+                {
+                    "src": "/assets/favicon.png",
+                    "sizes": "192x192"
+                }
+            ]
         }
     ],
-    "prefer_related_applications": false,
-    "related_applications": [],
-    "screenshots": [],
     "launch_handler": {
-        "client_mode": "focus-existing"
+        "client_mode": "focus-existing",
+        "title": "ELMasry010 PS4 Host",
+        "url": "/index.html",
+        "default_title": "ELMasry010"
     }
 }

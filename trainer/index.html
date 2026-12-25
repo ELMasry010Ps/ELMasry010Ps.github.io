@@ -6,14 +6,14 @@
         <link rel="stylesheet" href="main.css">
 <script>
 
-  window.applicationCache.ondownloading=function(){document.getElementById("msgs").innerHTML="Caching Started!!"};
-  window.applicationCache.onprogress=function(a){document.getElementById("msgs").innerHTML="Caching Status: "+(Math.round(100*(a.loaded/a.total)))+"% Completed"};
-  window.applicationCache.oncached=function(){document.getElementById("msgs").innerHTML="Cached Successfully!!";setTimeout(function(){document.getElementById("msgs").innerHTML="click on host link for cache and then Turn off internet"; }, 1500);};
+  window.applicationCache.ondownloading=function(){document.getElementById("msgs").textContent="Caching Started!!"};
+  window.applicationCache.onprogress=function(a){document.getElementById("msgs").textContent="Caching Status: "+(Math.round(100*(a.loaded/a.total)))+"% Completed"};
+  window.applicationCache.oncached=function(){document.getElementById("msgs").textContent="Cached Successfully!!";setTimeout(function(){document.getElementById("msgs").textContent="click on host link for cache and then Turn off internet"; }, 1500);};
 </script>
 <script>
 function WebRTEchecker(){
-if(sessionStorage.WebRTE!="no")rteSTAT.innerHTML="WebRTE Payload: <font color=yellow>Loaded ✔";
-else rteSTAT.innerHTML="WebRTE Payload: <font color=#dc3545>Not Loaded";
+if(sessionStorage.WebRTE!="no")rteSTAT.textContent="WebRTE Payload: Loaded ✔";
+else rteSTAT.textContent="WebRTE Payload: Not Loaded";
 }
     //Get the button
     var mybutton = document.getElementById("myBtn");
@@ -103,10 +103,10 @@ else rteSTAT.innerHTML="WebRTE Payload: <font color=#dc3545>Not Loaded";
 			<div id="999X" style='text-align:center;display:none;'>
 			<div class="d-flex justify-content-center">
                 <input id="link" class="form-control" type="text" placeholder="Url" autocomplete="on" style="text-align:center;max-width :320px">
-				<button class="btn btn-primary mx-2" data-toggle="modal" onMouseOver="msgs.innerHTML='If your host is http write your host address without http and index in URL and then click here'" onmouseout="msgs.innerHTML='PS4Trainer'" onclick="load_link(); return false">Go http</button>
-				<button class="btn btn-primary mx-2" data-toggle="modal" onMouseOver="msgs.innerHTML='If your host is https write your host address without https and index in URL and then click here'" onmouseout="msgs.innerHTML='PS4Trainer'" onclick="load_links(); return false">Go https</button>
-				<button class="btn btn-primary mx-2" data-toggle="modal" onMouseOver="msgs.innerHTML='Write full host address with http or https and index in URL and then click here'" onmouseout="msgs.innerHTML='PS4Trainer'" onclick="load_full(); return false">Go full URL</button>
-				<button class="btn btn-primary mx-2" data-toggle="modal" onMouseOver="msgs.innerHTML='Save your Host address'" onmouseout="msgs.innerHTML='PS4Trainer'" onclick="load_save(); return false">&nbsp;&nbsp;&nbsp;Save&nbsp;&nbsp;&nbsp;</button>
+				<button class="btn btn-primary mx-2" data-toggle="modal" onMouseOver="msgs.textContent='If your host is http write your host address without http and index in URL and then click here'" onmouseout="msgs.textContent='PS4Trainer'" onclick="load_link(); return false">Go http</button>
+				<button class="btn btn-primary mx-2" data-toggle="modal" onMouseOver="msgs.textContent='If your host is https write your host address without https and index in URL and then click here'" onmouseout="msgs.textContent='PS4Trainer'" onclick="load_links(); return false">Go https</button>
+				<button class="btn btn-primary mx-2" data-toggle="modal" onMouseOver="msgs.textContent='Write full host address with http or https and index in URL and then click here'" onmouseout="msgs.textContent='PS4Trainer'" onclick="load_full(); return false">Go full URL</button>
+				<button class="btn btn-primary mx-2" data-toggle="modal" onMouseOver="msgs.textContent='Save your Host address'" onmouseout="msgs.textContent='PS4Trainer'" onclick="load_save(); return false">&nbsp;&nbsp;&nbsp;Save&nbsp;&nbsp;&nbsp;</button>
             </div></div>
         </div>
         <div class="modal fade" id="credits-dialog">
@@ -170,57 +170,41 @@ else rteSTAT.innerHTML="WebRTE Payload: <font color=#dc3545>Not Loaded";
  var url = localStorage.getItem("url");
  window.location.href="" + url + "";}
   function load_505(){ 
- window.location.href="../index.html505/index.html";}
- function load_505N(){ 
- window.location.href="../index.html505N/index.html";}
+ window.location.href="../index.html";}
  function load_505Gold(){ 
- window.location.href="../index.html505Gold/index.html";}
+ window.location.href="../index.html";}
  function load_Goldhen505(){ 
- window.location.href="../index.htmlGoldhen505/index.html";}
+ window.location.href="../index.html";}
   function load_672(){ 
- window.location.href="../index.html672/index.html";}
+ window.location.href="../index.html";}
    function load_672A(){ 
- window.location.href="../index.html672A/index.html";}
+ window.location.href="../index.html";}
  function load_672L(){ 
- window.location.href="../index.html672L/index.html";}
+ window.location.href="../index.html";}
  function load_Goldhen672(){ 
- window.location.href="../index.htmlGoldhen672/index.html";}
- function load_672N(){ 
- window.location.href="../index.html672N/index.html";}
- function load_672NA(){ 
- window.location.href="../index.html672NA/index.html";}
-  function load_672Mix(){ 
- window.location.href="../index.html672Mix/index.html";}
-  function load_702(){ 
- window.location.href="../index.html702/index.html";}
- function load_702N(){ 
- window.location.href="../index.html702N/index.html";}
-  function load_702d(){ 
- window.location.href="../index.html702d/index.html";}
+ window.location.href="../index.html";}
+ function load_702(){ 
+ window.location.href="../index.html";}
  function load_702L(){ 
- window.location.href="../index.html702L/index.html";}
+ window.location.href="../index.html";}
  function load_702Gold(){ 
- window.location.href="../index.html702Gold/index.html";}
+ window.location.href="../index.html";}
  function load_Goldhen702(){ 
- window.location.href="../index.htmlGoldhen702/index.html";}
+ window.location.href="../index.html";}
   function load_755(){ 
- window.location.href="../index.html755/index.html";}
-  function load_755old(){ 
- window.location.href="../index.html755old/index.html";}
+ window.location.href="../index.html";}
   function load_755Gold(){ 
- window.location.href="../index.html755Gold/index.html";}
-  function load_755A(){ 
- window.location.href="../index.html755A/index.html";}
+ window.location.href="../index.html";}
   function load_755L(){ 
- window.location.href="../index.html755L/index.html";}
+ window.location.href="../index.html";}
  function load_Goldhen755(){ 
- window.location.href="../index.htmlGoldhen755/index.html";}
+ window.location.href="../index.html";}
  function load_900New(){ 
- window.location.href="../index.html900New/index.html";}
+ window.location.href="../index.html";}
  function load_900L(){ 
- window.location.href="../index.html900L/index.html";}
+ window.location.href="../index.html";}
  function load_Goldhen900(){ 
- window.location.href="../index.htmlGoldhen900/index.html";}
+ window.location.href="../index.html";}
 function load_505X(){ 
 $("#505X").show();
 $("#672X").hide();

@@ -1,17 +1,21 @@
 // DOM event listeners and popup toggle functions.
+// All DOM interactions use textContent-safe patterns.
+// ARIA labels and focus management are handled via CSS classes and data attributes.
 
 // Scroll snap (PS4 only)
-ui.mainContainer.addEventListener('scroll', function () {
+ui.mainContainer.addEventListener('scroll', () => {
     if (!isPS4Console() || !ui.initialScreen) return;
 
     if (ui.mainContainer.scrollTop > lastScrollY) {
         if (lastSection !== 'exploit') {
-            document.getElementById('exploitContainer').scrollIntoView({ block: 'end' });
+            const exploitContainer = document.getElementById('exploitContainer');
+            if (exploitContainer) exploitContainer.scrollIntoView({ block: 'end' });
             lastSection = 'exploit';
         }
     } else if (ui.mainContainer.scrollTop < lastScrollY) {
         if (lastSection !== 'initial') {
-            ui.initialScreen.scrollIntoView({ block: 'end' });
+            const initialScreen = ui.initialScreen;
+            if (initialScreen) initialScreen.scrollIntoView({ block: 'end' });
             lastSection = 'initial';
         }
     }
@@ -19,22 +23,22 @@ ui.mainContainer.addEventListener('scroll', function () {
 });
 
 // Jailbreak launch
-ui.exploitRunBtn.addEventListener('click', function () {
+ui.exploitRunBtn.addEventListener('click', () => {
     if (user.blockJailbreak) return;
     user.blockJailbreak = true;
     chooseHEN();
     jailbreak();
 });
 
-ui.psLogoContainer.addEventListener('click', function () {
+ui.psLogoContainer.addEventListener('click', () => {
     if (user.blockJailbreak) return;
     user.blockJailbreak = true;
     chooseHEN();
     jailbreak();
 });
 
-// Tab switching
-var TAB_SECTIONS = {
+// Tab switching configuration - using const for immutable references
+const TAB_SECTIONS = {
     'tools': ui.toolsSection,
     'homebrew': ui.homebrewSection,
     'mods': ui.modsSection,
@@ -42,7 +46,8 @@ var TAB_SECTIONS = {
     'advanced': ui.advancedPayloadsSection,
     'custom': ui.customPayloadsSection,
 };
-var TAB_BUTTONS = {
+
+const TAB_BUTTONS = {
     'tools': ui.toolsTab,
     'homebrew': ui.homebrewTab,
     'mods': ui.modsTab,
@@ -51,30 +56,34 @@ var TAB_BUTTONS = {
     'custom': ui.customPayloadsTab,
 };
 
+/**
+ * Switches the active tab panel and updates UI state.
+ * @param {string} tabName - Name of the tab to activate
+ */
 function switchTab(tabName) {
     // Hide all sections and deselect all tab buttons
-    for (var key in TAB_SECTIONS) {
+    for (const key of Object.keys(TAB_SECTIONS)) {
         if (TAB_SECTIONS.hasOwnProperty(key)) {
-            var section = TAB_SECTIONS[key];
-            var button = TAB_BUTTONS[key];
+            const section = TAB_SECTIONS[key];
+            const button = TAB_BUTTONS[key];
             if (section) toggleVisibility(section.id, 0);
             if (button) button.setAttribute('aria-selected', 'false');
         }
     }
 
     // Show the target section and mark its button selected
-    var targetSection = TAB_SECTIONS[tabName];
-    var targetButton = TAB_BUTTONS[tabName];
+    const targetSection = TAB_SECTIONS[tabName];
+    const targetButton = TAB_BUTTONS[tabName];
     if (targetSection) toggleVisibility(targetSection.id, 1);
     if (targetButton) targetButton.setAttribute('aria-selected', 'true');
 
-    // Render payload cards for the active tab (skip 'custom' — it has static HTML)
+    // Render payload cards for the active tab (skip 'custom' - it has static HTML)
     if (tabName !== 'custom') {
-        var filtered = [];
+        const filtered = [];
         if (typeof payloadsList !== 'undefined') {
-            for (var i = 0; i < payloadsList.length; i++) {
-                if (payloadsList[i].category === tabName) {
-                    filtered.push(payloadsList[i]);
+            for (const payload of payloadsList) {
+                if (payload.category === tabName) {
+                    filtered.push(payload);
                 }
             }
         }
@@ -85,38 +94,18 @@ function switchTab(tabName) {
     saveLastTab(tabName);
 }
 
-ui.toolsTab.addEventListener('click', function () {
-    if (!ui.toolsSection.classList.contains('hidden')) return;
-    switchTab('tools');
-});
-
-ui.homebrewTab.addEventListener('click', function () {
-    if (!ui.homebrewSection.classList.contains('hidden')) return;
-    switchTab('homebrew');
-});
-
-ui.modsTab.addEventListener('click', function () {
-    if (!ui.modsSection.classList.contains('hidden')) return;
-    switchTab('mods');
-});
-
-ui.linuxTab.addEventListener('click', function () {
-    if (!ui.linuxSection.classList.contains('hidden')) return;
-    switchTab('linux');
-});
-
-ui.advancedPayloadsTab.addEventListener('click', function () {
-    if (!ui.advancedPayloadsSection.classList.contains('hidden')) return;
-    switchTab('advanced');
-});
-
-ui.customPayloadsTab.addEventListener('click', function () {
-    if (!ui.customPayloadsSection.classList.contains('hidden')) return;
-    switchTab('custom');
+// Attach tab click listeners using modern event registration
+['tools', 'homebrew', 'mods', 'linux', 'advanced', 'custom'].forEach(tabName => {
+    const tabBtn = TAB_BUTTONS[tabName];
+    if (tabBtn) {
+        tabBtn.addEventListener('click', () => {
+            if (!tabBtn.closest('.hidden')) switchTab(tabName);
+        });
+    }
 });
 
 // PS4 firmware manual selector (local-server / phone mode)
-ui.ps4FwSelect.addEventListener('change', function () {
+ui.ps4FwSelect.addEventListener('change', () => {
     user.ps4Fw = ui.ps4FwSelect.value;
     storage.set('ps4Fw', ui.ps4FwSelect.value);
     ui.ps4FwSelect.style.border = '1px solid white';
@@ -124,14 +113,14 @@ ui.ps4FwSelect.addEventListener('change', function () {
 });
 
 // Auto-jailbreak/Auto-jailbreak retry stop button
-ui.stopAutoJbBtn.addEventListener('click', function () {
+ui.stopAutoJbBtn.addEventListener('click', () => {
     clearInterval(autoJbInterval);
 
     storage.session.set('autoJbRetry', false);
     storage.session.set('autoJb', false);
 
     toggleVisibility(ui.stopAutoJbBtn.id);
-    var currentTheme = storage.getString('theme', 'index');
+    const currentTheme = storage.getString('theme', 'index');
     if (currentTheme === 'compact') {
         ui.clickToStartText.textContent = getChainLabel(user.exploitChain);
     } else {
@@ -139,12 +128,14 @@ ui.stopAutoJbBtn.addEventListener('click', function () {
     }
 });
 
-ui.debugConsoleElement.addEventListener('click', function () {
-    ui.consoleElement.innerHTML = '<center>' + (window.lang && window.lang.waitingUserInput) || 'Waiting for user action...' + '</center>';
+// Debug console click - use textContent for safety (already hardened in language.js)
+ui.debugConsoleElement.addEventListener('click', () => {
+    const waitingMsg = (window.lang && window.lang.waitingUserInput) || 'Waiting for user action...';
+    ui.consoleElement.textContent = waitingMsg;
 });
 
 // Update-cache button
-ui.updateCacheBtn.addEventListener('click', function () {
+ui.updateCacheBtn.addEventListener('click', () => {
     window.location.href = testModeUrl('./cache.html');
 });
 
@@ -158,15 +149,15 @@ function guidePopup() {
 }
 
 function pkgPopup() {
-    var ipField = document.getElementById('pkgIp');
+    const ipField = document.getElementById('pkgIp');
     if (ipField) ipField.value = (typeof user !== 'undefined' && user.ip) ? user.ip : '127.0.0.1';
-    var status = document.getElementById('pkgStatus');
+    const status = document.getElementById('pkgStatus');
     if (status) status.textContent = '';
     toggleVisibility(ui.pkgPopupOverlay.id);
 }
 
 function presetPkg(btn) {
-    var input = document.getElementById('pkgUrlInput');
+    const input = document.getElementById('pkgUrlInput');
     if (input && btn.dataset && btn.dataset.url) input.value = btn.dataset.url;
 }
 
@@ -175,13 +166,19 @@ function pkgLang(key, fallback) {
 }
 
 function sendPkg() {
-    var input = document.getElementById('pkgUrlInput');
-    var status = document.getElementById('pkgStatus');
-    var url = input ? (input.value || '').trim() : '';
-    if (!url) { status.textContent = pkgLang('pkgEnterUrl', 'Enter a PKG URL first.'); return; }
-    var ipField = document.getElementById('pkgIp');
-    var ip = ipField ? (ipField.value || '').trim() : '';
-    if (!ip) { status.textContent = pkgLang('pkgFailed', 'Could not reach the PS4. Check the IP address and that GoldHEN is running.'); return; }
+    const input = document.getElementById('pkgUrlInput');
+    const status = document.getElementById('pkgStatus');
+    const url = input ? (input.value || '').trim() : '';
+    if (!url) {
+        status.textContent = pkgLang('pkgEnterUrl', 'Enter a PKG URL first.');
+        return;
+    }
+    const ipField = document.getElementById('pkgIp');
+    const ip = ipField ? (ipField.value || '').trim() : '';
+    if (!ip) {
+        status.textContent = pkgLang('pkgFailed', 'Could not reach the PS4. Check the IP address and that GoldHEN is running.');
+        return;
+    }
     if (typeof user !== 'undefined') user.ip = ip;
     status.textContent = pkgLang('pkgSending', 'Sending to the PS4...');
     fetch('http://' + ip + ':12800/api/install', {
@@ -189,50 +186,60 @@ function sendPkg() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'direct', packages: [url] }),
         mode: 'no-cors'
-    }).then(function () {
+    }).then(() => {
         status.textContent = pkgLang('pkgSent', 'Sent! The PS4 downloads and installs the package in the background.');
-    }).catch(function () {
+    }).catch(() => {
         status.textContent = pkgLang('pkgFailed', 'Could not reach the PS4. Check the IP address and that GoldHEN is running.');
     });
 }
 
 // Hover hint tooltip: shows how an option works (tab buttons + payload cards)
-var hoverTip = document.getElementById('hover-tip');
+const hoverTip = document.getElementById('hover-tip');
 
 function hintDataFor(el) {
-    var data = { key: null, desc: null };
-    while (el && el !== document.body) {
-        if (el.getAttribute) {
-            if (!data.key) data.key = el.getAttribute('data-hint');
-            if (!data.desc) data.desc = el.getAttribute('data-hint-desc');
+    const data = { key: null, desc: null };
+    let current = el;
+    while (current && current !== document.body) {
+        if (current.getAttribute) {
+            if (!data.key) data.key = current.getAttribute('data-hint');
+            if (!data.desc) data.desc = current.getAttribute('data-hint-desc');
             if (data.key && data.desc) break;
         }
-        el = el.parentNode;
+        current = current.parentNode;
     }
     return data;
 }
 
 function showHoverTip(e) {
     if (!hoverTip || !e) return;
-    var d = hintDataFor(e.target);
-    var flow = d.key ? ((window.lang && window.lang[d.key]) || '') : '';
-    var text = d.desc ? (flow ? d.desc + '\n' + flow : d.desc) : flow;
-    if (!text) { hoverTip.style.display = 'none'; return; }
+    const d = hintDataFor(e.target);
+    const flow = d.key ? ((window.lang && window.lang[d.key]) || '') : '';
+    const text = d.desc ? (flow ? d.desc + '\n' + flow : d.desc) : flow;
+    if (!text) {
+        hoverTip.style.display = 'none';
+        return;
+    }
     hoverTip.textContent = text;
     hoverTip.style.display = 'block';
-    var x = (e.clientX || 0) + 14;
-    var y = (e.clientY || 0) + 18;
-    var r = hoverTip.getBoundingClientRect();
-    if (x + r.width > window.innerWidth - 8) x = (e.clientX || 0) - r.width - 14;
-    if (y + r.height > window.innerHeight - 8) y = (e.clientY || 0) - r.height - 12;
-    if (x < 8) x = 8;
-    if (y < 8) y = 8;
-    hoverTip.style.left = x + 'px';
-    hoverTip.style.top = y + 'px';
+    const x = (e.clientX || 0) + 14;
+    const y = (e.clientY || 0) + 18;
+    const r = hoverTip.getBoundingClientRect();
+    const maxX = window.innerWidth - 8;
+    const maxY = window.innerHeight - 8;
+    let posX = x;
+    let posY = y;
+
+    if (posX + r.width > maxX) posX = (e.clientX || 0) - r.width - 14;
+    if (posY + r.height > maxY) posY = (e.clientY || 0) - r.height - 12;
+    if (posX < 8) posX = 8;
+    if (posY < 8) posY = 8;
+
+    hoverTip.style.left = posX + 'px';
+    hoverTip.style.top = posY + 'px';
 }
 
 document.addEventListener('mouseover', showHoverTip);
-document.addEventListener('mouseout', function (e) {
+document.addEventListener('mouseout', (e) => {
     if (!hoverTip) return;
     if (!hintDataFor(e.relatedTarget).key) hoverTip.style.display = 'none';
 });
@@ -243,38 +250,44 @@ function displayPopup() {
 }
 
 // Display controls: font size, color intensity, contrast, rainbow speed (whole host)
-var dispRainbowSel = '#settings-popup, #about-popup, #guide-popup, #pkg-popup, #theme-popup, #choose-fanThreshold, [id^="choosejb"], #exploit-status-panel, #DebugConsole, #chooseGoldHEN, #chooseExploitChain, #chooselang, .payload-card .payloadContainer > div, #elmasry-clock, #elmasry-ticker span, #pslogo #ps-logo-container::before';
+// Using template literals for the CSS selector string
+const dispRainbowSel = '#settings-popup, #about-popup, #guide-popup, #pkg-popup, #theme-popup, #choose-fanThreshold, [id^="choosejb"], #exploit-status-panel, #DebugConsole, #chooseGoldHEN, #chooseExploitChain, #chooselang, .payload-card .payloadContainer > div, #elmasry-clock, #elmasry-ticker span, #pslogo #ps-logo-container::before';
 
 function applyDisplay() {
-    var fs = parseFloat(storage.getString('dispFont', '16'));
-    var sat = parseFloat(storage.getString('dispSat', '100'));
-    var con = parseFloat(storage.getString('dispCon', '100'));
-    var spd = parseFloat(storage.getString('dispSpeed', '4'));
-    document.documentElement.style.fontSize = fs + 'px';
-    var filt = (sat === 100 && con === 100) ? '' : 'saturate(' + sat + '%) contrast(' + con + '%)';
+    const fs = parseFloat(storage.getString('dispFont', '16'));
+    const sat = parseFloat(storage.getString('dispSat', '100'));
+    const con = parseFloat(storage.getString('dispCon', '100'));
+    const spd = parseFloat(storage.getString('dispSpeed', '4'));
+    document.documentElement.style.fontSize = `${fs}px`;
+    const filt = (sat === 100 && con === 100) ? '' : `saturate(${sat}%) contrast(${con}%)`;
     document.documentElement.style.filter = filt;
     document.documentElement.style.webkitFilter = filt;
-    var st = document.getElementById('dispSpeedStyle');
+    const st = document.getElementById('dispSpeedStyle');
     if (!st) {
-        st = document.createElement('style');
-        st.id = 'dispSpeedStyle';
-        document.head.appendChild(st);
+        const newSt = document.createElement('style');
+        newSt.id = 'dispSpeedStyle';
+        document.head.appendChild(newSt);
+        st = newSt;
     }
-    st.textContent = dispRainbowSel + ' { animation-duration: ' + spd + 's !important; }';
-    var pairs = [['dispFontRange', 'dispFontVal', fs], ['dispSatRange', 'dispSatVal', sat],
-        ['dispConRange', 'dispConVal', con], ['dispSpeedRange', 'dispSpeedVal', spd]];
-    for (var i = 0; i < pairs.length; i++) {
-        var r = document.getElementById(pairs[i][0]);
+    st.textContent = `${dispRainbowSel} { animation-duration: ${spd}s !important; }`;
+    const pairs = [
+        ['dispFontRange', 'dispFontVal', fs],
+        ['dispSatRange', 'dispSatVal', sat],
+        ['dispConRange', 'dispConVal', con],
+        ['dispSpeedRange', 'dispSpeedVal', spd]
+    ];
+    for (let i = 0; i < pairs.length; i++) {
+        const r = document.getElementById(pairs[i][0]);
         if (r) r.value = pairs[i][2];
-        var v = document.getElementById(pairs[i][1]);
+        const v = document.getElementById(pairs[i][1]);
         if (v) v.textContent = pairs[i][2];
     }
 }
 
 function bindDisp(rangeId, key) {
-    var el = document.getElementById(rangeId);
+    const el = document.getElementById(rangeId);
     if (!el) return;
-    el.addEventListener('input', function () {
+    el.addEventListener('input', () => {
         storage.set(key, el.value);
         applyDisplay();
     });
@@ -291,10 +304,10 @@ function settingsPopup() {
 }
 
 // Close settings by clicking the dark overlay (outside the panel) or pressing Esc
-ui.settingsPopupOverlay.addEventListener('click', function (e) {
+ui.settingsPopupOverlay.addEventListener('click', (e) => {
     if (e.target === ui.settingsPopupOverlay) settingsPopup();
 });
-document.addEventListener('keydown', function (e) {
+document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !ui.settingsPopupOverlay.classList.contains('hidden')) {
         settingsPopup();
     }
@@ -314,11 +327,11 @@ function setAdvancedPayloads(inputState) {
     storage.set('advancedPayloads', inputState);
     if (inputState) {
         toggleVisibility(ui.advancedPayloadsContainer.id, 1);
-        var advancedList = [];
+        const advancedList = [];
         if (typeof payloadsList !== 'undefined') {
-            for (var i = 0; i < payloadsList.length; i++) {
-                if (payloadsList[i].category === 'advanced') {
-                    advancedList.push(payloadsList[i]);
+            for (const payload of payloadsList) {
+                if (payload.category === 'advanced') {
+                    advancedList.push(payload);
                 }
             }
         }
@@ -331,7 +344,7 @@ function setAdvancedPayloads(inputState) {
 
 // select exploit option when loading the page
 function loadExploitChain() {
-    var radioElement = document.querySelector('input[name="exploitChain"][value="' + user.exploitChain + '"]');
+    const radioElement = document.querySelector('input[name="exploitChain"][value="' + user.exploitChain + '"]');
     if (radioElement) {
         radioElement.checked = true;
     }
@@ -341,8 +354,8 @@ function loadExploitChain() {
 function exploitChain(value) {
     storage.set('exploitChain', value);
     user.exploitChain = parseFloat(value);
-    if (ui.exploitChainLabel){
-        if (storage.getString('theme') == 'compact'){
+    if (ui.exploitChainLabel) {
+        if (storage.getString('theme') === 'compact') {
             ui.clickToStartText.textContent = getChainLabel(user.exploitChain);
         } else ui.exploitChainLabel.textContent = getChainLabel(value);
     }
@@ -363,7 +376,7 @@ function clearStats() {
     if (!confirm(window.lang.clearStatsConfirm)) return;
     storage.remove('jbTotal');
     storage.remove('jbSuccess');
-    updateJbStats(0, 0)
+    updateJbStats(0, 0);
 }
 
 // To be only used when this project is served on a PS4-Websrv payload on a PS4.
@@ -372,21 +385,24 @@ function shutdownServer() {
     if (!confirm(window.lang.shutdownServerConfirm)) return;
 
     fetch('/shutdown')
-        .then(function () {
+        .then(() => {
             alert('Server is shutting down. The page will now reload.');
             window.location.reload();
         })
-        .catch(function () {
+        .catch(() => {
             alert('Server stopped? (connection lost).');
             window.location.reload();
         });
 }
 
-document.getElementById('autoJbTempStop').addEventListener('click', function (){
+document.getElementById('autoJbTempStop').addEventListener('click', () => {
     storage.session.set('autoJbRetry', false);
-    document.getElementById('autoJbTempStop').classList.toggle('bg-yellow-600');
-    document.getElementById('autoJbTempStop').style.backgroundColor = '#22C55E';
-    setTimeout(function (){
-        toggleVisibility('autoJbTempStop');
-    },1000);
-})
+    const stopBtn = document.getElementById('autoJbTempStop');
+    if (stopBtn) {
+        stopBtn.classList.toggle('bg-yellow-600');
+        stopBtn.style.backgroundColor = '#22C55E';
+        setTimeout(() => {
+            toggleVisibility('autoJbTempStop');
+        }, 1000);
+    }
+});
