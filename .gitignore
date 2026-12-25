@@ -4,3 +4,5 @@ desktop.ico
 .icons/
 *.zip
 $FolderiChanger*
+# internal planning doc, kept locally only
+IMPROVEMENT_PLAN.md
