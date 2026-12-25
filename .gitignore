@@ -6,3 +6,6 @@ desktop.ico
 $FolderiChanger*
 # internal planning doc, kept locally only
 IMPROVEMENT_PLAN.md
+# local auto-deploy watcher (script + its log)
+auto_deploy.ps1
+auto_deploy.log
