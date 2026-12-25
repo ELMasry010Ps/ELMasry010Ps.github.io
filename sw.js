@@ -3,7 +3,7 @@
 // Provides offline caching for static assets and fallback for navigation
 
 const CACHE_NAME = 'elmasry010-v2';
-const CACHE_VERSION = '2.1.0';
+const CACHE_VERSION = '2.2.0';
 // Single cache id: install/precache, fetch and maintenance must agree on it
 const CURRENT_CACHE = CACHE_NAME + '-' + CACHE_VERSION;
 
@@ -51,10 +51,11 @@ self.addEventListener('activate', event => {
     event.waitUntil(
         caches.keys()
             .then(keys => {
-                // Delete any cache that doesn't start with the current CACHE_NAME
+                // Delete every cache except the current one (old versions
+                // share the CACHE_NAME prefix and would survive a version bump)
                 return Promise.all(
                     keys
-                        .filter(key => !key.startsWith(CACHE_NAME + '-'))
+                        .filter(key => key !== CURRENT_CACHE)
                         .map(key => caches.delete(key))
                 );
             })
