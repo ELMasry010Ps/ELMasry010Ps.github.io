@@ -1,9 +1,9 @@
-// sw.js - Service Worker with Workbox-inspired patterns for ELMasry010
+﻿// sw.js - Service Worker with Workbox-inspired patterns for ELMasry010
 // ELMasry010: Offline shell for PS4 browser (limited SW support)
 // Provides offline caching for static assets and fallback for navigation
 
 const CACHE_NAME = 'elmasry010-v2';
-const CACHE_VERSION = '2.2.0';
+const CACHE_VERSION = '2.3.0';
 // Single cache id: install/precache, fetch and maintenance must agree on it
 const CURRENT_CACHE = CACHE_NAME + '-' + CACHE_VERSION;
 
