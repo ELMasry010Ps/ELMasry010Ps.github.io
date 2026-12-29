@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ELMasry010 - PS5 WebKit</title>
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f293d; --txt:#fff; --mut:#9ca3af; --acc:#c8102e; --ok:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; }
+    .wrap { width:100%; max-width:720px; }
+    h1 { color:var(--acc); font-size:24px; letter-spacing:1px; margin-bottom:6px; text-align:center; }
+    .sub { color:var(--mut); text-align:center; margin-bottom:20px; font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:10px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .label { color:var(--mut); font-weight:700; font-size:13px; text-transform:uppercase; }
+    .val { font-weight:700; font-size:14px; text-align:right; word-break:break-word; }
+    .ok { color:var(--ok); } .warn { color:#f59e0b; } .err { color:#ef4444; }
+    .note { margin-top:16px; color:var(--mut); font-size:12px; line-height:1.6; }
+    a { color:#93c5fd; }
+    .links { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:8px; background:#1f2937; border:1px solid #374151; color:#fff; text-decoration:none; font-size:13px; }
+    .btn:hover { background:#374151; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ELMasry010 - PS5 / PS4 (WobKot)</h1>
+    <p class="sub">WebKit chain (WobKot) + PS5 files. For PS4 use the <a href="../index.html">main host</a>.</p>
+
+    <div class="card"><div class="label">Firmware</div><div class="val" id="fw">Detecting...</div></div>
+    <div class="card"><div class="label">Payload</div><div class="val">GoldHEN v2.4b19.3 (PS4 mode) / HEN payload via chain</div></div>
+    <div class="card"><div class="label">Status</div><div class="val" id="msgs">Ready.</div></div>
+
+    <div class="links">
+      <a class="btn" href="../index.html">PS4 Main Host</a>
+      <a class="btn" href="./autoloader/webkit-autoloader-installer_v0.9.1.elf">PS5 Autoloader Installer (ELF)</a>
+      <a class="btn" href="./autoloader/webkit-autoloader-host_v0.9.1.py">Autoloader Host (py)</a>
+      <a class="btn" href="./nexHEN-PS5.elf">nexHEN-PS5 v1.50 (ELF)</a>
+      <a class="btn" href="./nexHEN-PS4.elf">nexHEN-PS4 v1.50 (ELF)</a>
+    </div>
+
+    <p class="note">
+      Notes: This page includes the WobKot WebKit chain (same family used by kenny-yoon). PS5 WebKit autoloader files are hosted "as-is" for download (the autoloader is designed for local/installer flow; see
+      <a href="https://github.com/itsPLK/ps5-webkit-autoloader">itsPLK/ps5-webkit-autoloader</a>).<br>
+      PS5 support depends on firmware/chain; PS4 remains fully supported on the main host.
+    </p>
+  </div>
+
+  <pre id="console" style="display:none"></pre>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent;
+      var m = ua.match(/PlayStation\s+(\d+)[/ ]([\d.]+)/i);
+      var fwEl = document.getElementById('fw');
+      var msgs = document.getElementById('msgs');
+      if (!m) {
+        fwEl.textContent = 'Not a PlayStation console';
+        fwEl.className = 'val warn';
+        msgs.textContent = 'Open this page on a PS4/PS5 to run the chain. Files are available for download above.';
+        return;
+      }
+      var consoleNum = parseInt(m[1], 10);
+      var fw = m[2];
+      fwEl.textContent = 'PS' + consoleNum + ' FW ' + fw;
+      fwEl.className = 'val ok';
+      msgs.textContent = 'Loading WobKot chain...';
+      var s = document.createElement('script');
+      s.src = 'wobkot/main.js';
+      s.onerror = function () { msgs.textContent = 'Failed to load wobkot/main.js'; msgs.className = 'val err'; };
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
